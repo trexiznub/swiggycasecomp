@@ -52,7 +52,7 @@ export default function Dashboard() {
         <h1 className="text-lg font-semibold">Campus batches, today</h1>
         <p className="rounded-md bg-peach px-2.5 py-1 text-sm font-semibold text-ink">All money figures are illustrative assumptions</p>
       </div>
-      <p className="max-w-[20ch] px-4 pt-3 pb-5 sm:px-6 font-ticket text-[clamp(34px,5.2vw,60px)] leading-[.95] font-bold text-balance md:max-w-none">{n >= breakEven
+      <p className="max-w-[24ch] px-4 pt-3 pb-5 sm:px-6 font-extrabold tracking-tight text-[clamp(24px,3.3vw,42px)] leading-[1.1] text-balance md:max-w-none">{n >= breakEven
         ? `The first ${paysRider} orders pay the rider. The other ${n - paysRider} earn.`
         : `Tonight’s batch needs ${paysRider - n} more to pay the rider.`}</p>
 
@@ -60,7 +60,7 @@ export default function Dashboard() {
         {cards.map(([label, value, note]) => (
           <div key={label} className="border-kitchen-line px-4 py-4 not-last:border-r max-md:last:col-span-2 max-md:nth-[2n]:border-r-0 max-md:nth-[n+3]:border-t lg:px-6">
             <dt className="text-sm text-steam">{label}</dt>
-            <dd className="pt-1 font-ticket text-4xl leading-none font-bold lg:text-5xl">{value}</dd>
+            <dd className="pt-1 font-extrabold tracking-tight text-2xl leading-none lg:text-4xl">{value}</dd>
             <dd className="pt-1.5 text-sm text-steam">{note}</dd>
           </div>
         ))}
@@ -70,11 +70,11 @@ export default function Dashboard() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <section className={panel}>
-          <h2 className="font-ticket text-[28px] leading-tight font-bold">What batch size does to the economics</h2>
+          <h2 className="font-extrabold tracking-tight text-xl leading-tight">What batch size does to the economics</h2>
           <div className="flex items-center gap-4 pt-3">
             <label htmlFor="size" className="text-sm whitespace-nowrap">Orders per batch</label>
             <input id="size" type="range" min={3} max={30} value={size} onChange={(e) => setPicked(Number(e.target.value))} className="w-full accent-brand" />
-            <output htmlFor="size" className="w-9 text-right font-ticket text-4xl leading-none font-semibold">{size}</output>
+            <output htmlFor="size" className="w-9 text-right font-extrabold tracking-tight text-2xl leading-none">{size}</output>
           </div>
           <div aria-hidden="true" className="grid gap-[3px] pt-3" style={{ gridTemplateColumns: 'repeat(30, minmax(0, 1fr))' }}>
             {Array.from({ length: 30 }, (_, i) => (
@@ -83,8 +83,8 @@ export default function Dashboard() {
           </div>
           <p className="pt-1.5 text-sm text-muted">{contribution < 0 ? `${paysRider - size} more ${paysRider - size === 1 ? 'order' : 'orders'} needed to pay the rider` : <><b className="text-brand">{paysRider}</b> pay the rider, <b className="text-leaf">{size - paysRider}</b> earn</>}</p>
           <div className="flex flex-wrap gap-x-8 gap-y-1 pt-3">
-            <p className="text-sm text-muted">Rider cost per order <b className="pl-1 font-ticket text-3xl text-ink">{rupees(riderCostPerOrder(size, config), 1)}</b></p>
-            <p className="text-sm text-muted">Swiggy contribution <b className={`pl-1 font-ticket text-3xl ${contribution < 0 ? 'text-alert' : 'text-leaf'}`}>{rupees(contribution, 1)}</b></p>
+            <p className="text-sm text-muted">Rider cost per order <b className="pl-1 font-extrabold tracking-tight text-xl text-ink">{rupees(riderCostPerOrder(size, config), 1)}</b></p>
+            <p className="text-sm text-muted">Swiggy contribution <b className={`pl-1 font-extrabold tracking-tight text-xl ${contribution < 0 ? 'text-alert' : 'text-leaf'}`}>{rupees(contribution, 1)}</b></p>
           </div>
           <div className="h-56 pt-2">
             <ResponsiveContainer>
@@ -102,7 +102,7 @@ export default function Dashboard() {
         </section>
 
         <section className={panel}>
-          <h2 className="font-ticket text-[28px] leading-tight font-bold">Orders per batch against break-even</h2>
+          <h2 className="font-extrabold tracking-tight text-xl leading-tight">Orders per batch against break-even</h2>
           <p className="pt-1 text-sm text-muted">{weak.length ? <><b className="text-alert">Below break-even: {weak.map((s) => s.name).join(', ')}.</b> It is still delivered at the same student price.</> : 'Every batch covers its rider.'} Dashed line: break-even, {breakEven.toFixed(1)} orders. Letters are hostels.</p>
           <div className="h-72 pt-3 lg:h-[340px]">
             <ResponsiveContainer>
@@ -122,7 +122,7 @@ export default function Dashboard() {
       </div>
 
       <section className={panel}>
-        <h2 className="font-ticket text-[28px] leading-tight font-bold">Portion accuracy by restaurant</h2>
+        <h2 className="font-extrabold tracking-tight text-xl leading-tight">Portion accuracy by restaurant</h2>
         <table className="mt-2 w-full text-[15px]">
           <thead><tr className="text-left text-sm text-muted"><th className="py-1.5 font-medium">Restaurant</th><th className="hidden font-medium sm:table-cell">Cuisine</th><th className="text-right font-medium">Checks</th><th className="text-right font-medium">As described</th></tr></thead>
           <tbody>

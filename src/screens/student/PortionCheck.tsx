@@ -20,7 +20,7 @@ export default function PortionCheck() {
         <div className="relative grid h-52 grid-cols-1 place-items-center overflow-hidden bg-brand"><div className="absolute size-60 rounded-full bg-flame" /><div className="relative flex w-full items-center justify-center gap-2 px-4">
           {lines.map((l) => <DishArt key={l.itemId + l.size} item={getItem(l.itemId)} size={l.size} className="w-44 min-w-0 shrink" />)}</div></div>
         <div className="px-4 pt-5">
-        <h2 className="font-ticket text-[40px] leading-none font-bold">Was it as described?</h2>
+        <h2 className="font-extrabold tracking-tight text-[27px] leading-tight">Was it as described?</h2>
         {lines.map((l) => (
           <div key={l.itemId + l.size} className="pt-2">
             <p className="pb-2 text-[15px] text-muted">{getItem(l.itemId).name}, {l.size}{lines.length === 1 && ` from ${restaurant.name}`}</p>

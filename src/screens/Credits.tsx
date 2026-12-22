@@ -5,7 +5,7 @@ import photos from '../data/photos.json'
 export default function Credits() {
   return (
     <section className="mx-auto max-w-3xl rounded-3xl bg-white p-5 sm:p-8">
-      <h1 className="font-ticket text-4xl leading-none font-bold">Photo credits</h1>
+      <h1 className="font-extrabold tracking-tight text-2xl leading-none">Photo credits</h1>
       <p className="pt-3 text-[15px] text-muted">Dish photos come from Wikimedia Commons and are cropped to fit. They show the kind of dish, not a restaurant’s actual plate.</p>
       <ul className="pt-4 text-[15px]">
         {Object.entries(photos as Record<string, Photo>).map(([id, p]) => (

@@ -9,16 +9,16 @@ export const Simulated = ({ dark = false }: { dark?: boolean }) => (
 
 export const VegMark = ({ isVeg }: { isVeg: boolean }) => (
   <span role="img" aria-label={isVeg ? 'Veg' : 'Non-veg'}
-    className={`grid size-4 shrink-0 place-items-center border-2 ${isVeg ? 'border-leaf' : 'border-alert'}`}>
+    className={`grid size-4 shrink-0 place-items-center rounded-[4px] border-[1.5px] ${isVeg ? 'border-leaf' : 'border-alert'}`}>
     <span className={`size-1.5 rounded-full ${isVeg ? 'bg-leaf' : 'bg-alert'}`} />
   </span>
 )
 
-/** The measured contents of a meal, laid out like a pack label. */
+/** The measured contents of a meal. */
 export const PortionFacts = ({ facts }: { facts: string }) => (
-  <dl aria-label="Portion Facts" className="flex flex-wrap border-y-2 border-ink">
+  <dl aria-label="Portion Facts" className="flex flex-wrap">
     {facts.split(', ').map((part) => (
-      <dd key={part} className="mr-2.5 border-r border-line py-1 pr-2.5 font-ticket text-base leading-tight font-medium last:mr-0 last:border-0">{part}</dd>
+      <dd key={part} className="text-[15px] leading-snug font-bold not-last:after:px-1.5 not-last:after:font-normal not-last:after:text-muted not-last:after:content-['·']">{part}</dd>
     ))}
   </dl>
 )
@@ -27,5 +27,5 @@ export const SourceBadge = ({ source }: { source: Restaurant['source'] }) =>
   source === 'swiggy-mcp' ? <span className="rounded bg-mist px-1.5 text-xs text-muted">Restaurant data: Swiggy Food MCP</span> : null
 
 export const PrimaryButton = ({ children, ...props }: { children: ReactNode } & React.ButtonHTMLAttributes<HTMLButtonElement>) => (
-  <button {...props} className="w-full rounded-xl bg-brand px-4 py-3.5 text-base font-semibold text-white transition-transform hover:bg-brand-deep active:scale-[.98] disabled:bg-line disabled:text-muted">{children}</button>
+  <button {...props} className="w-full rounded-2xl bg-flame px-4 py-3 text-[19px] font-bold text-white transition-transform hover:bg-brand active:scale-[.98] disabled:bg-line disabled:text-muted">{children}</button>
 )

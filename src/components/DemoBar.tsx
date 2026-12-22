@@ -15,7 +15,7 @@ export default function DemoBar() {
     <header className="z-20 sm:sticky sm:top-0 flex flex-wrap items-center gap-x-2 gap-y-2 bg-ink sm:gap-x-4 px-3 py-2 sm:px-5 text-sm text-white">
       <div className="flex items-center gap-2">
         <Simulated dark />
-        <span className="font-ticket text-2xl leading-none font-semibold" aria-label="Demo clock">{formatTime(clock)}</span>
+        <span className="font-extrabold tracking-tight text-lg leading-none" aria-label="Demo clock">{formatTime(clock)}</span>
       </div>
       <div className="order-last -mx-3 flex w-[calc(100%+1.5rem)] flex-wrap gap-1.5 px-3 max-sm:text-xs sm:mx-0 sm:w-auto sm:px-0 xl:order-none">
         <button className={btn} disabled={status !== 'OPEN'} onClick={() => setClock(toMinutes(slot.cutoff))}>Jump to cutoff</button>

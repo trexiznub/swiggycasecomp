@@ -1,13 +1,14 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
-  --font-ticket: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --shadow-card: 0 1px 2px rgba(31,33,41,.05), 0 6px 20px -8px rgba(31,33,41,.16);
   /* One scheme: orange, charcoal, white and greys. Green only means "good", red only "below break-even". */
   --color-ink: #1f2129;
   --color-muted: #5f6270;
   --color-line: #dfe0e6;
   --color-mist: #f2f2f5;
+  /* flame fills buttons and needs large bold white text; brand is for orange text and small labels. */
   --color-brand: #d64300;
   --color-brand-deep: #b03600;
   --color-flame: #ff5200;
@@ -18,7 +19,6 @@
   --color-alert: #b3261e;
   --color-alert-soft: #fbe9e7;
   --color-kitchen: #1f2129;
-  --color-kitchen-2: #2c2f3a;
   --color-kitchen-line: #434756;
   --color-steam: #bfc2ce;
 }

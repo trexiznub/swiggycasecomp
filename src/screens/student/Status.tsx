@@ -35,7 +35,7 @@ export default function Status() {
         {order.status === 'AT_PICKUP' && (
           <section className="pop torn mt-3 rounded-t-2xl bg-brand px-4 pt-3 pb-6 text-center text-white">
             <p className="font-semibold">Show this code at {gate}</p>
-            <p className="py-1 font-ticket text-[104px] leading-[.95] font-bold">{order.pickupCode}</p>
+            <p className="py-1 font-extrabold tracking-tight text-[80px] leading-[.95]">{order.pickupCode}</p>
             <p className="text-sm">{missed ? 'Pickup window has ended' : `Collect ${formatWindow(slot.pickupStart, slot.pickupEnd)}`}</p>
           </section>
         )}

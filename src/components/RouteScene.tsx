@@ -23,7 +23,7 @@ export default function RouteScene({ status, letter }: { status: OrderStatus; le
       {[0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => <rect key={`${r}${c}`} x={298 + c * 23} y={42 + r * 23} width="14" height="14" rx="1.5" fill={night && (r + c * 2) % 3 !== 1 ? '#ffb27f' : '#8b8f9d'} />))}
       <rect x="318" y="114" width="22" height="26" fill="#7c3a18" />
       <path d="M262 140V92M284 140V92" stroke="#fff7f1" strokeWidth="5" /><rect x="249" y="80" width="48" height="17" rx="4" fill="#d64300" />
-      <text x="273" y="93" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#fff" fontFamily="Hanken Grotesk Variable, sans-serif">Gate {letter}</text>
+      <text x="273" y="93" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#fff" fontFamily="Figtree Variable, sans-serif">Gate {letter}</text>
       {/* road */}
       <rect y="138" width="370" height="30" fill="#17181e" /><path d="M8 154H362" stroke="#fff" strokeOpacity=".5" strokeWidth="2.5" strokeDasharray="14 12" />
       {/* rider */}

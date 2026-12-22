@@ -6,7 +6,7 @@ import type { CartLine, Order, OrderStatus, PortionAnswer, SizeLabel, SlotStatus
 import { toMinutes } from './clock'
 
 export type StudentScreen = 'home' | 'menu' | 'checkout' | 'status' | 'check'
-export interface StudentView { screen: StudentScreen; slotId: string; orderId: string | null }
+export interface StudentView { screen: StudentScreen; slotId: string; orderId: string | null; cuisine: string }
 
 /** Everything that changes during a demo. Menus and prices stay in seed.json. */
 export interface DemoState {
@@ -112,7 +112,7 @@ export const initialState = (): DemoState => {
     ...core, clock,
     accuracy: Object.fromEntries(seed.restaurants.map((r) => [r.id, { yes: r.accuracyYes, total: r.accuracyTotal }])),
     readyRestaurants: [], pausedRestaurants: [], extraIndex: 0, cart: [],
-    view: { screen: 'home', slotId: seed.demo.slotId, orderId: null }, run: 0,
+    view: { screen: 'home', slotId: seed.demo.slotId, orderId: null, cuisine: 'All' }, run: 0,
   }
 }
 
@@ -137,7 +137,7 @@ export const orderBlock = (s: DemoState, slotId: string, itemId: string, qty = 1
 export const cartBlock = (s: DemoState): Block =>
   s.cart.map((l) => orderBlock(s, s.view.slotId, l.itemId, plateCount(s.cart, l.itemId))).find(Boolean) ?? null
 
-const STORAGE_KEY = 'campus-mode-demo-v3'
+const STORAGE_KEY = 'campus-mode-demo-v4'
 
 export const useStore = create<DemoState & Actions>()(
   persist(

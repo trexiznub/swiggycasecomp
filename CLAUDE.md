@@ -24,6 +24,7 @@ Run test and build after changes, then click through the demo run in README.md.
 
 ## Design
 
+- Swiggy-inspired food-app look: Figtree throughout, white cards on light grey, photo on the right with ADD overlapping it. Use `flame` only behind large bold white text; use `brand` for orange text and small labels, for contrast.
 - One palette, in `src/index.css`: orange, charcoal, white and greys. Green only means "good"; red only "below break-even". Don't add other accent colours.
 - `DishArt.tsx` draws each plate from its Portion Facts, so piece counts match the size chosen. If the facts change, check the drawing.
 - `src/data/photos.json`: dish photos, loaded from Wikimedia Commons. Most licences need attribution, so keep `/credits` in step. A dish without a photo, or offline, shows its drawing.
