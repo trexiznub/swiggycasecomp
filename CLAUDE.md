@@ -9,6 +9,7 @@ The full spec is `docs/build-guide.txt` (original: `docs/build-guide.pdf`). Sect
 - `npm run dev`: run locally
 - `npm test`: lifecycle and economics tests
 - `npm run build`: type-check and build
+- `npm run build:pages`: the same build for GitHub Pages, under `/swiggycasecomp/`
 
 Run test and build after changes, then click through the demo run in README.md.
 
@@ -33,10 +34,9 @@ Run test and build after changes, then click through the demo run in README.md.
 
 ## Status
 
-Done: steps 0–6 of the guide, and step 7 except hosting.
+Done: steps 0–7 of the guide. Live at https://swiggy-campus-mode.vercel.app (Vercel project `swiggy-campus-mode`, deployed from the CLI; pushing to GitHub does not redeploy it). Also on GitHub Pages at https://trexiznub.github.io/swiggycasecomp/, which `.github/workflows/pages.yml` redeploys on every push to `main`.
 
 To do:
-- [ ] `git init`, push to GitHub, deploy to Vercel or Netlify (route fallbacks are in `vercel.json` and `public/_redirects`)
 - [ ] Optional step 8: real restaurants from Swiggy's Food MCP
 - [ ] Optional step 9: Campus 5-Pack (S9) and pickup desk (S8)
 - [ ] Step 10: record the video
