@@ -1,0 +1,43 @@
+import { useState } from 'react'
+import { PortionFacts, PrimaryButton, Simulated } from '../../components/ui'
+import { getItem, getRestaurant, getSize } from '../../data'
+import { accuracyLabel, latestDemoOrder, useStore } from '../../store/useStore'
+import { TopBar } from './shared'
+
+export default function PortionCheck() {
+  const { orders, accuracy, ratePortion, setView } = useStore()
+  const [photo, setPhoto] = useState(false)
+  const order = latestDemoOrder(orders)
+  if (!order) return null
+  const item = getItem(order.itemId)
+  const restaurant = getRestaurant(item.restaurantId)
+  const answer = 'rounded-xl border-2 border-ink py-4 text-base font-semibold hover:bg-mist'
+  return (
+    <>
+      <TopBar title="Portion check" back="status" />
+      <div className="flex-1 overflow-y-auto px-4 py-6">
+        <h2 className="text-[27px] leading-tight font-bold">Was it as described?</h2>
+        <p className="pt-2 pb-4 text-[15px] text-muted">{item.name}, {order.size} from {restaurant.name}</p>
+        <PortionFacts facts={getSize(item.id, order.size).portionFacts} />
+        {order.status === 'COLLECTED' && (
+          <div className="mt-6 grid grid-cols-2 gap-3">
+            <button className={answer} onClick={() => ratePortion(order.id, 'YES')}>Yes</button>
+            <button className={answer} onClick={() => ratePortion(order.id, 'LESS')}>Less than shown</button>
+          </div>
+        )}
+        {order.portionCheck && (
+          <div role="status" className={`mt-6 rounded-2xl p-4 ${order.portionCheck === 'YES' ? 'bg-leaf-soft' : 'bg-brand-soft'}`}>
+            <p className="text-lg font-semibold">{order.portionCheck === 'YES' ? 'Thanks for checking!' : 'Thanks, we’ve noted it.'}</p>
+            <p className="pt-1 text-[15px]">{restaurant.name} is now <b>{accuracyLabel(accuracy[restaurant.id])} as described</b>.</p>
+          </div>
+        )}
+        {order.portionCheck === 'LESS' && (
+          <button disabled={photo} onClick={() => setPhoto(true)} className="mt-3 w-full rounded-xl border-2 border-dashed border-line py-5 text-[15px] text-muted hover:border-ink">
+            {photo ? 'Sample photo attached ✓' : 'Add a photo (optional)'} <Simulated />
+          </button>
+        )}
+      </div>
+      {order.portionCheck && <div className="border-t border-line p-4"><PrimaryButton onClick={() => setView({ screen: 'home' })}>Done</PrimaryButton></div>}
+    </>
+  )
+}

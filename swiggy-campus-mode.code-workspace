@@ -1,0 +1,8 @@
+{
+  "folders": [{ "name": "Swiggy Campus Mode", "path": "." }],
+  "settings": {
+    "files.exclude": { "node_modules": true, "dist": true },
+    "files.associations": { "*.css": "tailwindcss" }
+  },
+  "extensions": { "recommendations": ["anthropic.claude-code", "bradlc.vscode-tailwindcss"] }
+}

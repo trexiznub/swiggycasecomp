@@ -1,0 +1,776 @@
+{
+  "campus": {
+    "id": "northfield",
+    "name": "Northfield University",
+    "hostels": [
+      {
+        "id": "hostel-a",
+        "name": "Hostel A",
+        "letter": "A",
+        "pickupPoint": "Hostel A Gate"
+      },
+      {
+        "id": "hostel-b",
+        "name": "Hostel B",
+        "letter": "B",
+        "pickupPoint": "Hostel B Gate"
+      },
+      {
+        "id": "hostel-c",
+        "name": "Hostel C",
+        "letter": "C",
+        "pickupPoint": "Hostel C Gate"
+      }
+    ]
+  },
+  "demo": {
+    "studentName": "Riya",
+    "hostelId": "hostel-b",
+    "slotId": "hostel-b-dinner",
+    "restaurantId": "momo-point",
+    "startTime": "18:10",
+    "pickupNumber": 47
+  },
+  "restaurants": [
+    {
+      "id": "momo-point",
+      "name": "Momo Point",
+      "cuisine": "Momos",
+      "distanceKm": 0.8,
+      "accuracyYes": 34,
+      "accuracyTotal": 36,
+      "source": "sample"
+    },
+    {
+      "id": "biryani-house",
+      "name": "Biryani House",
+      "cuisine": "Biryani",
+      "distanceKm": 1.4,
+      "accuracyYes": 41,
+      "accuracyTotal": 45,
+      "source": "sample"
+    },
+    {
+      "id": "thali-corner",
+      "name": "Thali Corner",
+      "cuisine": "Thali",
+      "distanceKm": 0.6,
+      "accuracyYes": 46,
+      "accuracyTotal": 48,
+      "source": "sample"
+    },
+    {
+      "id": "roll-junction",
+      "name": "Roll Junction",
+      "cuisine": "Rolls",
+      "distanceKm": 1.1,
+      "accuracyYes": 26,
+      "accuracyTotal": 29,
+      "source": "sample"
+    },
+    {
+      "id": "bowl-theory",
+      "name": "Bowl Theory",
+      "cuisine": "Rice bowls",
+      "distanceKm": 1.7,
+      "accuracyYes": 31,
+      "accuracyTotal": 34,
+      "source": "sample"
+    },
+    {
+      "id": "dosa-lane",
+      "name": "Dosa Lane",
+      "cuisine": "South Indian",
+      "distanceKm": 0.9,
+      "accuracyYes": 50,
+      "accuracyTotal": 52,
+      "source": "sample"
+    },
+    {
+      "id": "wok-street",
+      "name": "Wok Street",
+      "cuisine": "Chinese",
+      "distanceKm": 1.9,
+      "accuracyYes": 24,
+      "accuracyTotal": 28,
+      "source": "sample"
+    },
+    {
+      "id": "green-spoon",
+      "name": "Green Spoon",
+      "cuisine": "Healthy",
+      "distanceKm": 2.1,
+      "accuracyYes": 20,
+      "accuracyTotal": 21,
+      "source": "sample"
+    }
+  ],
+  "items": [
+    {
+      "id": "momo-steam",
+      "restaurantId": "momo-point",
+      "name": "Steamed Veg Momos",
+      "isVeg": true,
+      "cuisine": "Momos",
+      "sizes": [
+        {
+          "label": "Regular",
+          "campusPrice": 99,
+          "normalPrice": 120,
+          "portionFacts": "6 pieces, 1 dip",
+          "appetite": "Light"
+        },
+        {
+          "label": "Large",
+          "campusPrice": 149,
+          "normalPrice": 170,
+          "portionFacts": "10 pieces, 2 dips",
+          "appetite": "Filling"
+        }
+      ],
+      "capacityPerSlot": 30
+    },
+    {
+      "id": "momo-fried",
+      "restaurantId": "momo-point",
+      "name": "Fried Veg Momos",
+      "isVeg": true,
+      "cuisine": "Momos",
+      "sizes": [
+        {
+          "label": "Regular",
+          "campusPrice": 109,
+          "normalPrice": 130,
+          "portionFacts": "6 pieces, 1 dip",
+          "appetite": "Light"
+        },
+        {
+          "label": "Large",
+          "campusPrice": 159,
+          "normalPrice": 180,
+          "portionFacts": "10 pieces, 2 dips",
+          "appetite": "Filling"
+        }
+      ],
+      "capacityPerSlot": 30
+    },
+    {
+      "id": "momo-chicken",
+      "restaurantId": "momo-point",
+      "name": "Steamed Chicken Momos",
+      "isVeg": false,
+      "cuisine": "Momos",
+      "sizes": [
+        {
+          "label": "Regular",
+          "campusPrice": 119,
+          "normalPrice": 140,
+          "portionFacts": "6 pieces, 1 dip",
+          "appetite": "Regular"
+        },
+        {
+          "label": "Large",
+          "campusPrice": 169,
+          "normalPrice": 190,
+          "portionFacts": "10 pieces, 2 dips",
+          "appetite": "Filling"
+        }
+      ],
+      "capacityPerSlot": 30
+    },
+    {
+      "id": "biryani-chicken",
+      "restaurantId": "biryani-house",
+      "name": "Chicken Dum Biryani",
+      "isVeg": false,
+      "cuisine": "Biryani",
+      "sizes": [
+        {
+          "label": "Regular",
+          "campusPrice": 159,
+          "normalPrice": 180,
+          "portionFacts": "Rice 350 g, 2 chicken pieces, raita 60 ml",
+          "appetite": "Regular"
+        },
+        {
+          "label": "Large",
+          "campusPrice": 209,
+          "normalPrice": 230,
+          "portionFacts": "Rice 500 g, 3 chicken pieces, raita 100 ml",
+          "appetite": "Filling"
+        }
+      ],
+      "capacityPerSlot": 30
+    },
+    {
+      "id": "biryani-veg",
+      "restaurantId": "biryani-house",
+      "name": "Veg Dum Biryani",
+      "isVeg": true,
+      "cuisine": "Biryani",
+      "sizes": [
+        {
+          "label": "Regular",
+          "campusPrice": 129,
+          "normalPrice": 150,
+          "portionFacts": "Rice 350 g, veg 80 g, raita 60 ml",
+          "appetite": "Regular"
+        },
+        {
+          "label": "Large",
+          "campusPrice": 179,
+          "normalPrice": 200,
+          "portionFacts": "Rice 500 g, veg 120 g, raita 100 ml",
+          "appetite": "Filling"
+        }
+      ],
+      "capacityPerSlot": 30
+    },
+    {
+      "id": "biryani-egg",
+      "restaurantId": "biryani-house",
+      "name": "Egg Biryani",
+      "isVeg": false,
+      "cuisine": "Biryani",
+      "sizes": [
+        {
+          "label": "Regular",
+          "campusPrice": 139,
+          "normalPrice": 160,
+          "portionFacts": "Rice 350 g, 2 eggs, raita 60 ml",
+          "appetite": "Regular"
+        },
+        {
+          "label": "Large",
+          "campusPrice": 184,
+          "normalPrice": 205,
+          "portionFacts": "Rice 500 g, 3 eggs, raita 100 ml",
+          "appetite": "Filling"
+        }
+      ],
+      "capacityPerSlot": 30
+    },
+    {
+      "id": "thali-veg",
+      "restaurantId": "thali-corner",
+      "name": "Everyday Veg Thali",
+      "isVeg": true,
+      "cuisine": "Thali",
+      "sizes": [
+        {
+          "label": "Regular",
+          "campusPrice": 119,
+          "normalPrice": 139,
+          "portionFacts": "Rice 300 g, dal 150 ml, 2 rotis",
+          "appetite": "Filling"
+        },
+        {
+          "label": "Large",
+          "campusPrice": 149,
+          "normalPrice": 170,
+          "portionFacts": "Rice 400 g, dal 200 ml, 4 rotis",
+          "appetite": "Filling"
+        }
+      ],
+      "capacityPerSlot": 30
+    },
+    {
+      "id": "thali-paneer",
+      "restaurantId": "thali-corner",
+      "name": "Paneer Thali",
+      "isVeg": true,
+      "cuisine": "Thali",
+      "sizes": [
+        {
+          "label": "Regular",
+          "campusPrice": 149,
+          "normalPrice": 170,
+          "portionFacts": "Rice 250 g, paneer 100 g, dal 150 ml, 2 rotis",
+          "appetite": "Filling"
+        },
+        {
+          "label": "Large",
+          "campusPrice": 189,
+          "normalPrice": 210,
+          "portionFacts": "Rice 350 g, paneer 150 g, dal 200 ml, 3 rotis",
+          "appetite": "Filling"
+        }
+      ],
+      "capacityPerSlot": 30
+    },
+    {
+      "id": "roll-paneer",
+      "restaurantId": "roll-junction",
+      "name": "Paneer Tikka Roll",
+      "isVeg": true,
+      "cuisine": "Rolls",
+      "sizes": [
+        {
+          "label": "Regular",
+          "campusPrice": 109,
+          "normalPrice": 129,
+          "portionFacts": "1 roll 220 g, 6 paneer cubes",
+          "appetite": "Regular"
+        }
+      ],
+      "capacityPerSlot": 30
+    },
+    {
+      "id": "roll-chicken",
+      "restaurantId": "roll-junction",
+      "name": "Chicken Kathi Roll",
+      "isVeg": false,
+      "cuisine": "Rolls",
+      "sizes": [
+        {
+          "label": "Regular",
+          "campusPrice": 119,
+          "normalPrice": 139,
+          "portionFacts": "1 roll 230 g, 80 g chicken",
+          "appetite": "Regular"
+        }
+      ],
+      "capacityPerSlot": 30
+    },
+    {
+      "id": "roll-egg",
+      "restaurantId": "roll-junction",
+      "name": "Double Egg Roll",
+      "isVeg": false,
+      "cuisine": "Rolls",
+      "sizes": [
+        {
+          "label": "Regular",
+          "campusPrice": 89,
+          "normalPrice": 107,
+          "portionFacts": "1 roll 200 g, 2 eggs",
+          "appetite": "Light"
+        }
+      ],
+      "capacityPerSlot": 30
+    },
+    {
+      "id": "bowl-rajma",
+      "restaurantId": "bowl-theory",
+      "name": "Rajma Rice Bowl",
+      "isVeg": true,
+      "cuisine": "Rice bowls",
+      "sizes": [
+        {
+          "label": "Regular",
+          "campusPrice": 109,
+          "normalPrice": 129,
+          "portionFacts": "Rice 250 g, rajma 200 g",
+          "appetite": "Regular"
+        },
+        {
+          "label": "Large",
+          "campusPrice": 139,
+          "normalPrice": 160,
+          "portionFacts": "Rice 350 g, rajma 280 g",
+          "appetite": "Filling"
+        }
+      ],
+      "capacityPerSlot": 30
+    },
+    {
+      "id": "bowl-butterchicken",
+      "restaurantId": "bowl-theory",
+      "name": "Butter Chicken Bowl",
+      "isVeg": false,
+      "cuisine": "Rice bowls",
+      "sizes": [
+        {
+          "label": "Regular",
+          "campusPrice": 159,
+          "normalPrice": 180,
+          "portionFacts": "Rice 250 g, chicken 100 g, gravy 120 ml",
+          "appetite": "Regular"
+        },
+        {
+          "label": "Large",
+          "campusPrice": 199,
+          "normalPrice": 222,
+          "portionFacts": "Rice 350 g, chicken 150 g, gravy 160 ml",
+          "appetite": "Filling"
+        }
+      ],
+      "capacityPerSlot": 30
+    },
+    {
+      "id": "dosa-masala",
+      "restaurantId": "dosa-lane",
+      "name": "Masala Dosa",
+      "isVeg": true,
+      "cuisine": "South Indian",
+      "sizes": [
+        {
+          "label": "Regular",
+          "campusPrice": 89,
+          "normalPrice": 107,
+          "portionFacts": "1 dosa, potato 100 g, sambar 150 ml",
+          "appetite": "Regular"
+        }
+      ],
+      "capacityPerSlot": 30
+    },
+    {
+      "id": "idli-vada",
+      "restaurantId": "dosa-lane",
+      "name": "Idli Vada Plate",
+      "isVeg": true,
+      "cuisine": "South Indian",
+      "sizes": [
+        {
+          "label": "Regular",
+          "campusPrice": 79,
+          "normalPrice": 95,
+          "portionFacts": "3 idlis, 1 vada, sambar 150 ml",
+          "appetite": "Regular"
+        }
+      ],
+      "capacityPerSlot": 30
+    },
+    {
+      "id": "curd-rice",
+      "restaurantId": "dosa-lane",
+      "name": "Curd Rice",
+      "isVeg": true,
+      "cuisine": "South Indian",
+      "sizes": [
+        {
+          "label": "Regular",
+          "campusPrice": 79,
+          "normalPrice": 95,
+          "portionFacts": "Curd rice 350 g, pickle 15 g",
+          "appetite": "Regular"
+        }
+      ],
+      "capacityPerSlot": 30
+    },
+    {
+      "id": "noodles-veg",
+      "restaurantId": "wok-street",
+      "name": "Veg Hakka Noodles",
+      "isVeg": true,
+      "cuisine": "Chinese",
+      "sizes": [
+        {
+          "label": "Regular",
+          "campusPrice": 109,
+          "normalPrice": 129,
+          "portionFacts": "Noodles 350 g, veg 70 g",
+          "appetite": "Regular"
+        }
+      ],
+      "capacityPerSlot": 30
+    },
+    {
+      "id": "rice-chicken",
+      "restaurantId": "wok-street",
+      "name": "Chicken Fried Rice",
+      "isVeg": false,
+      "cuisine": "Chinese",
+      "sizes": [
+        {
+          "label": "Regular",
+          "campusPrice": 139,
+          "normalPrice": 160,
+          "portionFacts": "Rice 350 g, chicken 80 g, 1 egg",
+          "appetite": "Filling"
+        }
+      ],
+      "capacityPerSlot": 30
+    },
+    {
+      "id": "bowl-sprout",
+      "restaurantId": "green-spoon",
+      "name": "Sprout & Paneer Bowl",
+      "isVeg": true,
+      "cuisine": "Healthy",
+      "sizes": [
+        {
+          "label": "Regular",
+          "campusPrice": 139,
+          "normalPrice": 160,
+          "portionFacts": "Sprouts 150 g, paneer 80 g, salad 100 g",
+          "appetite": "Light"
+        }
+      ],
+      "capacityPerSlot": 30
+    },
+    {
+      "id": "bowl-grill",
+      "restaurantId": "green-spoon",
+      "name": "Grilled Chicken Bowl",
+      "isVeg": false,
+      "cuisine": "Healthy",
+      "sizes": [
+        {
+          "label": "Regular",
+          "campusPrice": 179,
+          "normalPrice": 202,
+          "portionFacts": "Chicken 130 g, brown rice 150 g, salad 100 g",
+          "appetite": "Regular"
+        }
+      ],
+      "capacityPerSlot": 30
+    }
+  ],
+  "slots": [
+    {
+      "id": "hostel-a-lunch",
+      "hostelId": "hostel-a",
+      "name": "Lunch",
+      "cutoff": "11:30",
+      "readyBy": "12:55",
+      "pickupStart": "13:15",
+      "pickupEnd": "13:45",
+      "restaurantIds": [
+        "momo-point",
+        "biryani-house",
+        "thali-corner",
+        "roll-junction",
+        "bowl-theory",
+        "dosa-lane",
+        "wok-street",
+        "green-spoon"
+      ],
+      "backgroundOrders": 14
+    },
+    {
+      "id": "hostel-a-dinner",
+      "hostelId": "hostel-a",
+      "name": "Dinner",
+      "cutoff": "19:00",
+      "readyBy": "20:25",
+      "pickupStart": "20:45",
+      "pickupEnd": "21:15",
+      "restaurantIds": [
+        "momo-point",
+        "biryani-house",
+        "thali-corner",
+        "roll-junction",
+        "bowl-theory",
+        "dosa-lane",
+        "wok-street",
+        "green-spoon"
+      ],
+      "backgroundOrders": 17
+    },
+    {
+      "id": "hostel-b-lunch",
+      "hostelId": "hostel-b",
+      "name": "Lunch",
+      "cutoff": "11:30",
+      "readyBy": "12:55",
+      "pickupStart": "13:15",
+      "pickupEnd": "13:45",
+      "restaurantIds": [
+        "momo-point",
+        "biryani-house",
+        "thali-corner",
+        "roll-junction",
+        "bowl-theory",
+        "dosa-lane",
+        "wok-street",
+        "green-spoon"
+      ],
+      "backgroundOrders": 11
+    },
+    {
+      "id": "hostel-b-dinner",
+      "hostelId": "hostel-b",
+      "name": "Dinner",
+      "cutoff": "19:00",
+      "readyBy": "20:25",
+      "pickupStart": "20:45",
+      "pickupEnd": "21:15",
+      "restaurantIds": [
+        "momo-point",
+        "biryani-house",
+        "thali-corner",
+        "roll-junction",
+        "bowl-theory",
+        "dosa-lane",
+        "wok-street",
+        "green-spoon"
+      ],
+      "backgroundOrders": 0
+    },
+    {
+      "id": "hostel-c-lunch",
+      "hostelId": "hostel-c",
+      "name": "Lunch",
+      "cutoff": "11:30",
+      "readyBy": "12:55",
+      "pickupStart": "13:15",
+      "pickupEnd": "13:45",
+      "restaurantIds": [
+        "momo-point",
+        "biryani-house",
+        "thali-corner",
+        "roll-junction",
+        "bowl-theory",
+        "dosa-lane",
+        "wok-street",
+        "green-spoon"
+      ],
+      "backgroundOrders": 3
+    },
+    {
+      "id": "hostel-c-dinner",
+      "hostelId": "hostel-c",
+      "name": "Dinner",
+      "cutoff": "19:00",
+      "readyBy": "20:25",
+      "pickupStart": "20:45",
+      "pickupEnd": "21:15",
+      "restaurantIds": [
+        "momo-point",
+        "biryani-house",
+        "thali-corner",
+        "roll-junction",
+        "bowl-theory",
+        "dosa-lane",
+        "wok-street",
+        "green-spoon"
+      ],
+      "backgroundOrders": 8
+    }
+  ],
+  "preloadedOrders": [
+    {
+      "studentName": "Aarav",
+      "itemId": "momo-steam",
+      "size": "Large"
+    },
+    {
+      "studentName": "Meera",
+      "itemId": "momo-fried",
+      "size": "Regular"
+    },
+    {
+      "studentName": "Kabir",
+      "itemId": "biryani-chicken",
+      "size": "Regular"
+    },
+    {
+      "studentName": "Ananya",
+      "itemId": "momo-steam",
+      "size": "Regular"
+    },
+    {
+      "studentName": "Rohan",
+      "itemId": "thali-veg",
+      "size": "Regular"
+    },
+    {
+      "studentName": "Ishita",
+      "itemId": "momo-fried",
+      "size": "Large"
+    },
+    {
+      "studentName": "Dev",
+      "itemId": "roll-paneer",
+      "size": "Regular"
+    },
+    {
+      "studentName": "Sneha",
+      "itemId": "biryani-veg",
+      "size": "Large"
+    },
+    {
+      "studentName": "Arjun",
+      "itemId": "momo-steam",
+      "size": "Large"
+    },
+    {
+      "studentName": "Pooja",
+      "itemId": "bowl-rajma",
+      "size": "Regular"
+    },
+    {
+      "studentName": "Nikhil",
+      "itemId": "momo-chicken",
+      "size": "Regular"
+    },
+    {
+      "studentName": "Tara",
+      "itemId": "dosa-masala",
+      "size": "Regular"
+    },
+    {
+      "studentName": "Vikram",
+      "itemId": "thali-paneer",
+      "size": "Regular"
+    },
+    {
+      "studentName": "Diya",
+      "itemId": "momo-steam",
+      "size": "Regular"
+    },
+    {
+      "studentName": "Sameer",
+      "itemId": "noodles-veg",
+      "size": "Regular"
+    },
+    {
+      "studentName": "Kavya",
+      "itemId": "biryani-chicken",
+      "size": "Large"
+    },
+    {
+      "studentName": "Yash",
+      "itemId": "momo-fried",
+      "size": "Large"
+    },
+    {
+      "studentName": "Nisha",
+      "itemId": "roll-chicken",
+      "size": "Regular"
+    },
+    {
+      "studentName": "Harsh",
+      "itemId": "bowl-grill",
+      "size": "Regular"
+    },
+    {
+      "studentName": "Zoya",
+      "itemId": "bowl-butterchicken",
+      "size": "Regular"
+    }
+  ],
+  "extraOrders": [
+    {
+      "studentName": "Farhan",
+      "itemId": "momo-steam",
+      "size": "Regular"
+    },
+    {
+      "studentName": "Lakshmi",
+      "itemId": "momo-fried",
+      "size": "Large"
+    },
+    {
+      "studentName": "Omkar",
+      "itemId": "biryani-egg",
+      "size": "Regular"
+    },
+    {
+      "studentName": "Ritika",
+      "itemId": "momo-steam",
+      "size": "Large"
+    },
+    {
+      "studentName": "Joel",
+      "itemId": "thali-veg",
+      "size": "Large"
+    },
+    {
+      "studentName": "Simran",
+      "itemId": "momo-chicken",
+      "size": "Large"
+    }
+  ]
+}

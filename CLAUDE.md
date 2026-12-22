@@ -1,0 +1,46 @@
+# Swiggy Campus Mode prototype
+
+Competition prototype (Swiggy Food for Thought 2.0; prototype is 30% of the score). The deliverable is a 2–3 minute screen recording of one demo story, plus a hosted link.
+
+The full spec is `docs/build-guide.txt` (original: `docs/build-guide.pdf`). Section 3 is the demo story, 5 the rules and formulas, 9 the Swiggy MCP option, 10 the video script. If the team says something different, the team wins.
+
+## Commands
+
+- `npm run dev`: run locally
+- `npm test`: lifecycle and economics tests
+- `npm run build`: type-check and build
+
+Run test and build after changes, then click through the demo run in README.md.
+
+## How it fits together
+
+- `src/store/useStore.ts`: the only shared state. Every screen reads from it; all changes go through its actions. Saved to localStorage and synced between windows.
+- Slot transitions (`lock`, `ready`, `arrive`, `close`) each run the previous step first, so orders never skip a status. Keep it that way.
+- `src/store/clock.ts`: the demo clock is minutes since midnight. It moves only when a button is pressed, and only forward.
+- `src/lib/economics.ts`: formulas. Inputs come from `src/data/config.json`, never hard-coded.
+- `src/data/seed.json`: all names, prices and sample orders.
+- If you change the shape of the stored state, bump `STORAGE_KEY`.
+
+## Rules
+
+- `lockedItemPrice` and `total` are set at payment and never recalculated.
+- Never show a discount % on menu cards. The normal price appears only at checkout and in Operations.
+- Never charge more for a small batch; Operations shows it red instead.
+- Keep the "Simulated" tags, the illustrative-figures label and the footer.
+- No Swiggy logo artwork. Restaurant names are invented unless imported through the MCP (`source: "swiggy-mcp"` shows a badge).
+- If using Swiggy's MCP: read-only tools only. Never call cart, order or payment tools; they create real orders and charges.
+- Git commits: no "Co-Authored-By: Claude" and no Claude session lines.
+
+## Status
+
+Done: steps 0–6 of the guide, and step 7 except hosting.
+
+To do:
+- [ ] `git init`, push to GitHub, deploy to Vercel or Netlify (route fallbacks are in `vercel.json` and `public/_redirects`)
+- [ ] Optional step 8: real restaurants from Swiggy's Food MCP
+- [ ] Optional step 9: Campus 5-Pack (S9) and pickup desk (S8)
+- [ ] Step 10: record the video
+
+Open questions for the team are in `docs/team-notes.md`.
+
+`docs/` is git-ignored on purpose: it holds the team's guide and business-case notes, so it exists only on the team's own machines. Don't commit it.

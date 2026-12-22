@@ -1,0 +1,10 @@
+{
+  "riderCostPerRun": 180,
+  "riderCostSingle": 45,
+  "commissionNormal": 0.2,
+  "commissionCampus": 0.15,
+  "dropFee": 10,
+  "platformFeeCampus": 5,
+  "platformFeeNormal": 10,
+  "deliveryFeeNormal": 30
+}
