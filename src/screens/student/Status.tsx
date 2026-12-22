@@ -2,15 +2,15 @@ import RouteScene from '../../components/RouteScene'
 import { PrimaryButton, Simulated, rupees } from '../../components/ui'
 import { getHostel, getItem, getRestaurant, getSlot } from '../../data'
 import { formatTime, formatWindow } from '../../store/clock'
-import { latestDemoOrder, useStore } from '../../store/useStore'
+import { openOrder, useStore } from '../../store/useStore'
 import type { OrderStatus } from '../../types'
 import { TopBar } from './shared'
 
 const flow: OrderStatus[] = ['PLACED', 'BATCH_LOCKED', 'PICKED_UP', 'AT_PICKUP', 'COLLECTED', 'RATED']
 
 export default function Status() {
-  const { orders, slotStatus, collect, setView } = useStore()
-  const order = latestDemoOrder(orders)
+  const { orders, view, slotStatus, collect, setView } = useStore()
+  const order = openOrder({ orders, view })
   if (!order) return null
   const restaurant = getRestaurant(getItem(order.lines[0].itemId).restaurantId)
   const slot = getSlot(order.slotId)

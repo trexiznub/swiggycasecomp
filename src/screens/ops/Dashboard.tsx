@@ -7,6 +7,11 @@ import { accuracyLabel, useStore } from '../../store/useStore'
 
 const INK = '#1f2129', MUTED = '#5f6270', LINE = '#dfe0e6', LEAF = '#0f7a55', ALERT = '#b3261e'
 const tick = { fill: MUTED, fontSize: 13 }
+/** "A" over "Lunch", so six labels fit on a phone. */
+const SlotTick = ({ x, y, payload }: { x?: number | string; y?: number | string; payload?: { value: string } }) => {
+  const [letter, meal] = (payload?.value ?? '').split(' ')
+  return <text textAnchor="middle" fill={MUTED} fontSize={12}><tspan x={x} y={Number(y) + 10} fontWeight={700} fill={INK}>{letter}</tspan><tspan x={x} dy={15}>{meal}</tspan></text>
+}
 
 export default function Dashboard() {
   const { orders, slotStatus, accuracy } = useStore()
@@ -98,18 +103,18 @@ export default function Dashboard() {
 
         <section className={panel}>
           <h2 className="font-ticket text-[28px] leading-tight font-bold">Orders per batch against break-even</h2>
-          <p className="pt-1 text-sm text-muted">{weak.length ? <><b className="text-alert">Below break-even: {weak.map((s) => s.name).join(', ')}.</b> It is still delivered at the same student price.</> : 'Every batch covers its rider.'}</p>
+          <p className="pt-1 text-sm text-muted">{weak.length ? <><b className="text-alert">Below break-even: {weak.map((s) => s.name).join(', ')}.</b> It is still delivered at the same student price.</> : 'Every batch covers its rider.'} Dashed line: break-even, {breakEven.toFixed(1)} orders. Letters are hostels.</p>
           <div className="h-72 pt-3 lg:h-[340px]">
             <ResponsiveContainer>
-              <BarChart data={slots} margin={{ top: 20, right: 72, bottom: 0, left: 0 }}>
+              <BarChart data={slots} margin={{ top: 20, right: 4, bottom: 0, left: 0 }}>
                 <CartesianGrid vertical={false} stroke={LINE} />
-                <XAxis dataKey="name" tick={tick} tickLine={false} axisLine={{ stroke: LINE }} interval={0} />
-                <YAxis width={30} tick={tick} tickLine={false} axisLine={false} allowDecimals={false} />
+                <XAxis dataKey="name" tick={<SlotTick />} height={38} tickLine={false} axisLine={{ stroke: LINE }} interval={0} />
+                <YAxis width={26} tick={tick} tickLine={false} axisLine={false} allowDecimals={false} />
                 <Bar dataKey="orders" radius={[4, 4, 0, 0]} maxBarSize={44} isAnimationActive={false}>
                   {slots.map((s) => <Cell key={s.name} fill={s.orders < breakEven ? ALERT : LEAF} />)}
                   <LabelList dataKey="orders" position="top" fill={INK} fontSize={14} fontWeight={600} />
                 </Bar>
-                <ReferenceLine y={breakEven} stroke={INK} strokeDasharray="5 4" label={{ value: 'Break-even', position: 'right', fill: INK, fontSize: 13 }} />
+                <ReferenceLine y={breakEven} stroke={INK} strokeDasharray="5 4" />
               </BarChart>
             </ResponsiveContainer>
           </div>

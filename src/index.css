@@ -26,7 +26,7 @@
 body { @apply bg-mist text-ink font-sans antialiased; font-variant-numeric: tabular-nums; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
-:focus-visible { outline: 3px solid var(--color-flame); outline-offset: 2px; }
+:focus-visible:not([tabindex="-1"]) { outline: 3px solid var(--color-flame); outline-offset: 2px; }
 
 @keyframes bump { 0% { background: var(--color-peach); color: var(--color-ink); } 100% { background: transparent; } }
 .bump { animation: bump 1.6s ease-out; border-radius: 6px; }

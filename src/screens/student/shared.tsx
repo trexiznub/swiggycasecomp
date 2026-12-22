@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { getHostel, getSlot, seed } from '../../data'
 import { formatTime } from '../../store/clock'
 import { useStore, type StudentScreen } from '../../store/useStore'
@@ -18,12 +19,15 @@ export const MAX_PER_DISH = 5
 export const Stepper = ({ name, qty, canAdd, disabled = false, onChange }: {
   name: string; qty: number; canAdd: boolean; disabled?: boolean; onChange: (qty: number) => void
 }) => {
+  // This replaces the Add button, so the second half of a double-click must not count as "one more".
+  const [shownAt] = useState(() => performance.now())
+  const change = (n: number) => { if (performance.now() - shownAt > 300) onChange(n) }
   const step = 'grid size-10 place-items-center text-xl font-semibold hover:bg-peach/40 disabled:text-steam disabled:hover:bg-transparent'
   return (
-    <div role="group" aria-label={`Quantity of ${name}`} className="flex shrink-0 items-center overflow-hidden rounded-lg border border-brand bg-brand-soft text-brand">
-      <button className={step} aria-label={`One fewer ${name}`} disabled={disabled} onClick={() => onChange(qty - 1)}>−</button>
+    <div role="group" aria-label={`Quantity of ${name}`} className="flex shrink-0 items-center overflow-hidden rounded-lg border border-brand bg-brand-soft text-brand-deep">
+      <button className={step} aria-label={`One fewer ${name}`} disabled={disabled} onClick={() => change(qty - 1)}>−</button>
       <span aria-live="polite" className="w-5 text-center font-semibold text-ink">{qty}</span>
-      <button className={step} aria-label={`One more ${name}`} disabled={disabled || !canAdd || qty >= MAX_PER_DISH} onClick={() => onChange(qty + 1)}>+</button>
+      <button className={step} aria-label={`One more ${name}`} disabled={disabled || !canAdd || qty >= MAX_PER_DISH} onClick={() => change(qty + 1)}>+</button>
     </div>
   )
 }

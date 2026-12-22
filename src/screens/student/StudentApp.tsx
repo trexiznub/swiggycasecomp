@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useStore, type StudentScreen } from '../../store/useStore'
 import Checkout from './Checkout'
 import Home from './Home'
@@ -14,5 +14,8 @@ export default function StudentApp() {
   const [shown, setShown] = useState({ screen, motion: '' })
   if (shown.screen !== screen) setShown({ screen, motion: depth.indexOf(screen) > depth.indexOf(shown.screen) ? 'forward' : 'back' })
   const Screen = screens[screen]
-  return <div key={screen} className={`flex min-h-0 flex-1 flex-col ${shown.motion}`}><Screen /></div>
+  // The button that was pressed is gone after a screen change, so keep keyboard users inside the phone.
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => { if (shown.motion && document.activeElement === document.body) box.current?.focus({ preventScroll: true }) }, [screen, shown.motion])
+  return <div key={screen} ref={box} tabIndex={-1} className={`flex outline-none min-h-0 flex-1 flex-col ${shown.motion}`}><Screen /></div>
 }

@@ -4,7 +4,7 @@ const mem = new Map<string, string>()
 vi.stubGlobal('localStorage', {
   getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => void mem.set(k, v), removeItem: (k: string) => void mem.delete(k),
 })
-const { useStore, accuracyLabel } = await import('./useStore')
+const { useStore, accuracyLabel, openOrder } = await import('./useStore')
 const { config, seed } = await import('../data')
 const { breakEvenBatch, campusTotal, contributionPerOrder, normalTotal, riderCostPerOrder, savingShare } = await import('../lib/economics')
 const { toMinutes } = await import('./clock')
@@ -102,5 +102,15 @@ describe('cart', () => {
     s().setCartQty('momo-steam', 'Large', 20)
     s().setCartQty('momo-steam', 'Regular', 20)
     expect(s().placeOrder()).toBeNull()
+  })
+  it('keeps every order reachable when the student orders twice', () => {
+    const first = order('momo-steam', 'Large')!
+    const second = order('biryani-veg', 'Regular')!
+    expect(openOrder(s())!.id).toBe(second)
+    s().setView({ orderId: first })
+    expect(openOrder(s())!.id).toBe(first)
+    s().setClock(toMinutes('20:45'))
+    s().collect(first); s().collect(second)
+    expect([find(first).status, find(second).status]).toEqual(['COLLECTED', 'COLLECTED'])
   })
 })

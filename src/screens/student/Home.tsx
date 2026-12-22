@@ -3,7 +3,7 @@ import { DishArt, Steam } from '../../components/DishArt'
 import { PrimaryButton } from '../../components/ui'
 import { getHostel, getItem, getSlot, seed } from '../../data'
 import { formatLeft, formatTime, formatWindow, toMinutes } from '../../store/clock'
-import { latestDemoOrder, useStore } from '../../store/useStore'
+import { useStore } from '../../store/useStore'
 import { useClosedMessage } from './shared'
 
 export default function Home() {
@@ -13,23 +13,23 @@ export default function Home() {
   const hostel = getHostel(slot.hostelId)
   const closed = useClosedMessage(slot.id)
   const count = orders.filter((o) => o.slotId === slot.id).length + slot.backgroundOrders
-  const mine = latestDemoOrder(orders)
+  const mine = orders.filter((o) => o.isDemoUser).reverse()
   const faces = orders.filter((o) => o.slotId === slot.id).slice(-3)
   return (
-    <div className="flex-1 overflow-y-auto pb-5">
+    <div className="@container flex-1 overflow-y-auto pb-5">
       <div className="relative overflow-hidden bg-brand px-4 pb-16 text-white">
-      <div className="absolute -right-16 -bottom-20 size-64 rounded-full bg-flame" />
-      <Steam className="absolute right-12 bottom-[132px] w-20" />
-      <DishArt item={getItem('momo-steam')} size="Regular" className="absolute -right-9 -bottom-9 w-48" />
+      <div className="absolute -right-16 -bottom-20 size-44 @min-[340px]:size-64 rounded-full bg-flame" />
+      <Steam className="absolute right-12 bottom-[132px] hidden w-20 @min-[340px]:block" />
+      <DishArt item={getItem('momo-steam')} size="Regular" className="absolute -right-6 -bottom-6 w-28 @min-[340px]:-right-9 @min-[340px]:-bottom-9 @min-[340px]:w-48" />
       <div className="relative">
       <div className="flex gap-1 text-sm" aria-hidden="true">
         {['Food', 'Campus Mode', 'Instamart'].map((t) => (
-          <span key={t} className={`px-2.5 py-2.5 ${t === 'Campus Mode' ? 'border-b-[3px] border-white font-semibold' : 'text-white/90'}`}>{t}</span>
+          <span key={t} className={`px-2.5 py-2.5 ${t === 'Campus Mode' ? 'border-b-[3px] border-white font-semibold' : ''}`}>{t}</span>
         ))}
       </div>
       <p className="pt-4 text-sm">{seed.campus.name}, {hostel.name}</p>
-      <h1 className="pt-1 font-ticket text-[54px] leading-[.92] font-bold">Order by {parseInt(formatTime(slot.cutoff))},<br />eat by {slot.name === 'Dinner' ? 9 : 2}</h1>
-      <p className="max-w-[190px] pt-2.5 text-[15px] leading-snug">A filling meal at a price you know, waiting at your hostel gate.</p>
+      <h1 className="pt-1 font-ticket text-[54px] leading-[.92] font-bold">Order by {formatTime(slot.cutoff).replace(/(:00)? [ap]m/, '')},<br />eat by {slot.name === 'Dinner' ? 9 : 2}</h1>
+      <p className="max-w-[172px] @min-[340px]:max-w-[190px] pt-2.5 text-[15px] leading-snug">A filling meal at a price you know, waiting at your hostel gate.</p>
       </div>
       </div>
 
@@ -44,11 +44,11 @@ export default function Home() {
       <section className={`rounded-b-2xl p-4 ${closed ? 'bg-mist' : 'bg-brand-soft'}`}>
         <div className="flex items-baseline justify-between">
           <h2 className="text-lg font-semibold">{slot.name} batch</h2>
-          <span className={`text-sm font-semibold ${closed ? 'text-muted' : 'text-brand'}`}>{closed ? 'Closed' : 'Open'}</span>
+          <span className={`text-sm font-semibold ${closed ? 'text-muted' : 'text-brand-deep'}`}>{closed ? 'Closed' : 'Open'}</span>
         </div>
         {!closed && (
-          <p className="pt-1 font-ticket text-6xl leading-none font-bold">{formatLeft(toMinutes(slot.cutoff) - clock)}
-            <span className="pl-2 text-xl font-medium text-muted">left to order</span></p>
+          <p className="pt-1 font-ticket text-5xl leading-none font-bold @min-[340px]:text-6xl">{formatLeft(toMinutes(slot.cutoff) - clock)}
+            <span className="pl-2 text-lg font-medium whitespace-nowrap @min-[340px]:text-xl text-muted">left to order</span></p>
         )}
         <dl className="relative mt-4 grid grid-cols-[auto_1fr] gap-x-10 text-[15px] before:absolute before:top-[5px] before:right-0 before:left-0 before:h-0.5 before:bg-ink/20">
           {[['Order by', formatTime(slot.cutoff)], ['Pickup', formatWindow(slot.pickupStart, slot.pickupEnd), hostel.pickupPoint]].map(([label, ...lines], i) => (
@@ -68,12 +68,12 @@ export default function Home() {
         </div>
       </section>
 
-      {mine && (
-        <button onClick={() => setView({ screen: 'status' })} className="mt-3 flex w-full items-center justify-between rounded-2xl border border-line p-4 text-left hover:border-ink">
-          <span><span className="block text-sm text-muted">Your order</span><span className="font-semibold">{getItem(mine.lines[0].itemId).name}, {mine.lines[0].size}{mine.lines.length > 1 && ` + ${mine.lines.length - 1} more`}</span></span>
-          <span className="text-sm font-semibold text-brand">{slotStatus[mine.slotId] === 'AT_PICKUP' && mine.status === 'AT_PICKUP' ? 'Ready to collect' : 'Track'} →</span>
+      {mine.map((o) => (
+        <button key={o.id} onClick={() => setView({ screen: 'status', orderId: o.id })} className="mt-3 flex w-full items-center justify-between rounded-2xl border border-line p-4 text-left hover:border-ink">
+          <span><span className="block text-sm text-muted">Your order</span><span className="font-semibold">{getItem(o.lines[0].itemId).name}, {o.lines[0].size}{o.lines.length > 1 && ` + ${o.lines.length - 1} more`}</span></span>
+          <span className="ml-3 shrink-0 text-sm font-semibold whitespace-nowrap text-brand">{slotStatus[o.slotId] === 'AT_PICKUP' && o.status === 'AT_PICKUP' ? 'Ready to collect' : 'Track'} →</span>
         </button>
-      )}
+      ))}
       <button onClick={() => setNote(true)} className="mt-4 text-sm text-muted underline underline-offset-4">Order normally instead</button>
       {note && <p role="status" className="pt-1.5 text-sm text-muted">Regular Swiggy ordering stays available. It isn’t part of this prototype.</p>}
       </div>

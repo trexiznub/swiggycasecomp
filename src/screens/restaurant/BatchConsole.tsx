@@ -22,9 +22,10 @@ export default function BatchConsole({ initialId }: { initialId: string }) {
   const score = accuracy[id]
   const summary = dishes.filter((d) => plates(d.id)).map((d) => `${plates(d.id)} ${d.name}`).join(', ')
 
+  const orderCount = `${mine.length} ${mine.length === 1 ? 'order' : 'orders'}`
   const strip = {
-    OPEN: [`${formatLeft(toMinutes(slot.cutoff) - clock)} to cutoff`, `Taking orders until ${formatTime(slot.cutoff)}. Cook nothing yet.`],
-    LOCKED: [`Final batch: ${mine.length} orders`, `${summary || 'Nothing to cook'}. Ready by ${formatTime(slot.readyBy)}.`],
+    OPEN: [`${formatLeft(toMinutes(slot.cutoff) - clock)} to cutoff`, paused ? 'New orders are paused. Orders already placed stay in the batch.' : `Taking orders until ${formatTime(slot.cutoff)}. Cook nothing yet.`],
+    LOCKED: [`Final batch: ${orderCount}`, `${summary || 'Nothing to cook'}. Ready by ${formatTime(slot.readyBy)}.`],
     READY: ['Batch picked up', 'One rider has the whole batch.'],
     AT_PICKUP: [`Batch at ${getHostel(slot.hostelId).pickupPoint}`, 'Students are collecting now.'],
     CLOSED: ['Batch finished', 'Pickup has ended.'],
@@ -89,7 +90,7 @@ export default function BatchConsole({ initialId }: { initialId: string }) {
             ))}
           </tbody>
           <tfoot><tr className="border-t-2 border-steam">
-            <th scope="row" colSpan={3} className="py-3 text-left font-semibold">Total from {mine.length} orders</th>
+            <th scope="row" colSpan={3} className="py-3 text-left font-semibold">Total from {orderCount}</th>
             <td className="text-center"><Count key={id} value={total} /></td>
           </tr></tfoot>
         </table>

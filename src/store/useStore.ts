@@ -6,7 +6,7 @@ import type { CartLine, Order, OrderStatus, PortionAnswer, SizeLabel, SlotStatus
 import { toMinutes } from './clock'
 
 export type StudentScreen = 'home' | 'menu' | 'checkout' | 'status' | 'check'
-export interface StudentView { screen: StudentScreen; slotId: string }
+export interface StudentView { screen: StudentScreen; slotId: string; orderId: string | null }
 
 /** Everything that changes during a demo. Menus and prices stay in seed.json. */
 export interface DemoState {
@@ -20,6 +20,8 @@ export interface DemoState {
   /** Dishes picked but not paid for. All from one restaurant, because each kitchen packs its own batch. */
   cart: CartLine[]
   view: StudentView
+  /** Goes up on every reset, so screens can drop their own local choices too. */
+  run: number
 }
 interface Actions {
   /** Sets how many of a dish are in the cart; 0 removes it. A dish from another restaurant starts a new cart. */
@@ -110,7 +112,7 @@ export const initialState = (): DemoState => {
     ...core, clock,
     accuracy: Object.fromEntries(seed.restaurants.map((r) => [r.id, { yes: r.accuracyYes, total: r.accuracyTotal }])),
     readyRestaurants: [], pausedRestaurants: [], extraIndex: 0, cart: [],
-    view: { screen: 'home', slotId: seed.demo.slotId },
+    view: { screen: 'home', slotId: seed.demo.slotId, orderId: null }, run: 0,
   }
 }
 
@@ -135,7 +137,7 @@ export const orderBlock = (s: DemoState, slotId: string, itemId: string, qty = 1
 export const cartBlock = (s: DemoState): Block =>
   s.cart.map((l) => orderBlock(s, s.view.slotId, l.itemId, plateCount(s.cart, l.itemId))).find(Boolean) ?? null
 
-const STORAGE_KEY = 'campus-mode-demo-v2'
+const STORAGE_KEY = 'campus-mode-demo-v3'
 
 export const useStore = create<DemoState & Actions>()(
   persist(
@@ -159,7 +161,7 @@ export const useStore = create<DemoState & Actions>()(
           const s = get()
           if (!s.cart.length || cartBlock(s)) return null
           const id = `demo-${s.orders.length + 1}`
-          set({ cart: [], orders: [...s.orders, buildOrder(id, s.view.slotId, seed.demo.studentName, s.cart, s.clock, true)] })
+          set({ cart: [], view: { ...s.view, orderId: id }, orders: [...s.orders, buildOrder(id, s.view.slotId, seed.demo.studentName, s.cart, s.clock, true)] })
           return id
         },
         addFakeOrders: (n) => {
@@ -205,7 +207,7 @@ export const useStore = create<DemoState & Actions>()(
               ? s.pausedRestaurants.filter((r) => r !== rid) : [...s.pausedRestaurants, rid],
           })),
         setView: (view) => set((s) => ({ view: { ...s.view, ...view } })),
-        resetDemo: () => set(initialState()),
+        resetDemo: () => set((s) => ({ ...initialState(), run: s.run + 1 })),
       }
     },
     { name: STORAGE_KEY, storage: createJSONStorage(() => localStorage) },
@@ -220,4 +222,6 @@ if (typeof window !== 'undefined') {
 /** "94%", or "New" until there are 5 checks. */
 export const accuracyLabel = (a: { yes: number; total: number }) =>
   a.total < 5 ? 'New' : `${Math.round((a.yes / a.total) * 100)}%`
-export const latestDemoOrder = (orders: Order[]) => orders.findLast((o) => o.isDemoUser)
+/** The order the student is looking at: the one they opened, or their latest. */
+export const openOrder = ({ orders, view }: Pick<DemoState, 'orders' | 'view'>) =>
+  orders.find((o) => o.id === view.orderId) ?? orders.findLast((o) => o.isDemoUser)

@@ -106,7 +106,7 @@ const biryani = (facts: string, big: boolean, top: ReactNode) => (
     <Grains x={74} y={74} r={big ? 57 : 51} n={big ? 120 : 96} colors={['#fff4d6', '#ffd564', '#fffaf0', '#e9821c']} />
     {top}
     <Bits x={74} y={74} r={48} n={9} colors={GREENS} s={3.2} />
-    {/raita/.test(facts) && <Cup x={135} y={131} r={big ? 23 : 19} fill="#fdf9ee" />}
+    {/raita/.test(facts) && <Cup x={135} y={131} r={big ? 23 : 19} fill="#eadfc0" />}
   </>
 )
 const roll = (inside: ReactNode) => (
@@ -140,7 +140,7 @@ function draw(id: string, facts: string, big: boolean): ReactNode {
         <>
           <Disc x={80} y={80} r={74} fill="#e6ecef" edge="#aebbc2" />
           {Array.from({ length: rotis }, (_, i) => (
-            <g key={i} transform={`translate(${46 + i * 11} ${50 + (i % 2) * 5})`}>
+            <g key={i} transform={`translate(${rotis > 3 ? 36 + i * 17 : 46 + i * 11} ${rotis > 3 ? 56 - i * 6 : 50 + (i % 2) * 5}) scale(${rotis > 3 ? 0.8 : 1})`}>
               <circle cx="1.5" cy="3" r="25" fill={SHADE} /><circle r="25" fill="#ecc07c" />
               {[[-9, -6], [6, 4], [-3, 11], [9, -10]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="3" fill="#b9762f" />)}
             </g>

@@ -1,6 +1,6 @@
 import type { OrderStatus } from '../types'
 
-const spot: Record<OrderStatus, number> = { PLACED: 92, BATCH_LOCKED: 92, PICKED_UP: 172, AT_PICKUP: 236, COLLECTED: 236, RATED: 236 }
+const spot: Record<OrderStatus, number> = { PLACED: 92, BATCH_LOCKED: 92, PICKED_UP: 146, AT_PICKUP: 198, COLLECTED: 198, RATED: 198 }
 
 /** The order's trip from kitchen to hostel gate. The rider moves when the order's status does. */
 export default function RouteScene({ status, letter }: { status: OrderStatus; letter: string }) {
