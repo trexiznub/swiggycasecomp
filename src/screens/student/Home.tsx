@@ -70,7 +70,7 @@ export default function Home() {
 
       {mine && (
         <button onClick={() => setView({ screen: 'status' })} className="mt-3 flex w-full items-center justify-between rounded-2xl border border-line p-4 text-left hover:border-ink">
-          <span><span className="block text-sm text-muted">Your order</span><span className="font-semibold">{getItem(mine.itemId).name}, {mine.size}</span></span>
+          <span><span className="block text-sm text-muted">Your order</span><span className="font-semibold">{getItem(mine.lines[0].itemId).name}, {mine.lines[0].size}{mine.lines.length > 1 && ` + ${mine.lines.length - 1} more`}</span></span>
           <span className="text-sm font-semibold text-brand">{slotStatus[mine.slotId] === 'AT_PICKUP' && mine.status === 'AT_PICKUP' ? 'Ready to collect' : 'Track'} →</span>
         </button>
       )}

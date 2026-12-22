@@ -1,11 +1,12 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { config, getHostel, getItem, getSize, getSlot, seed } from '../data'
-import type { Order, OrderStatus, PortionAnswer, SizeLabel, SlotStatus } from '../types'
+import { campusTotal, itemsValue } from '../lib/economics'
+import type { CartLine, Order, OrderStatus, PortionAnswer, SizeLabel, SlotStatus } from '../types'
 import { toMinutes } from './clock'
 
 export type StudentScreen = 'home' | 'menu' | 'checkout' | 'status' | 'check'
-export interface StudentView { screen: StudentScreen; slotId: string; itemId: string | null; size: SizeLabel; qty: number }
+export interface StudentView { screen: StudentScreen; slotId: string }
 
 /** Everything that changes during a demo. Menus and prices stay in seed.json. */
 export interface DemoState {
@@ -16,10 +17,15 @@ export interface DemoState {
   readyRestaurants: string[]
   pausedRestaurants: string[]
   extraIndex: number
+  /** Dishes picked but not paid for. All from one restaurant, because each kitchen packs its own batch. */
+  cart: CartLine[]
   view: StudentView
 }
 interface Actions {
-  placeOrder: (itemId: string, size: SizeLabel, qty?: number) => string | null
+  /** Sets how many of a dish are in the cart; 0 removes it. A dish from another restaurant starts a new cart. */
+  setCartQty: (itemId: string, size: SizeLabel, qty: number) => void
+  /** Pays for the cart and empties it. Returns the order id, or null if it can't be ordered. */
+  placeOrder: () => string | null
   addFakeOrders: (n: number) => void
   setClock: (time: number) => void
   lockSlot: (slotId: string) => void
@@ -33,13 +39,13 @@ interface Actions {
 }
 
 const buildOrder = (
-  id: string, slotId: string, studentName: string, itemId: string, size: SizeLabel, qty: number, createdAt: number, isDemoUser = false,
+  id: string, slotId: string, studentName: string, cart: CartLine[], createdAt: number, isDemoUser = false,
 ): Order => {
-  const price = getSize(itemId, size).campusPrice
+  const lines = cart.map((l) => ({ ...l, lockedItemPrice: getSize(l.itemId, l.size).campusPrice }))
   return {
-    id, slotId, studentName, isDemoUser, itemId, size, qty,
-    lockedItemPrice: price, dropFee: config.dropFee, platformFee: config.platformFeeCampus,
-    total: price * qty + config.dropFee + config.platformFeeCampus,
+    id, slotId, studentName, isDemoUser, lines,
+    dropFee: config.dropFee, platformFee: config.platformFeeCampus,
+    total: campusTotal(itemsValue(lines), config),
     status: 'PLACED', pickupCode: null, portionCheck: null, createdAt,
   }
 }
@@ -98,18 +104,22 @@ export const initialState = (): DemoState => {
   const core = advance({
     slotStatus: Object.fromEntries(seed.slots.map((s) => [s.id, 'OPEN' as SlotStatus])),
     orders: seed.preloadedOrders.map((o, i) =>
-      buildOrder(`seed-${i + 1}`, seed.demo.slotId, o.studentName, o.itemId, o.size, 1, clock - 60 + i * 2)),
+      buildOrder(`seed-${i + 1}`, seed.demo.slotId, o.studentName, [{ itemId: o.itemId, size: o.size, qty: 1 }], clock - 60 + i * 2)),
   }, clock)
   return {
     ...core, clock,
     accuracy: Object.fromEntries(seed.restaurants.map((r) => [r.id, { yes: r.accuracyYes, total: r.accuracyTotal }])),
-    readyRestaurants: [], pausedRestaurants: [], extraIndex: 0,
-    view: { screen: 'home', slotId: seed.demo.slotId, itemId: null, size: 'Regular', qty: 1 },
+    readyRestaurants: [], pausedRestaurants: [], extraIndex: 0, cart: [],
+    view: { screen: 'home', slotId: seed.demo.slotId },
   }
 }
 
-export const platesOrdered = (orders: Order[], slotId: string, itemId: string) =>
-  orders.reduce((n, o) => n + (o.slotId === slotId && o.itemId === itemId ? o.qty : 0), 0)
+/** Plates of one dish, in one size or in all sizes. */
+export const plateCount = (lines: CartLine[], itemId: string, size?: SizeLabel) =>
+  lines.reduce((n, l) => n + (l.itemId === itemId && (!size || l.size === size) ? l.qty : 0), 0)
+export const platesOrdered = (orders: Order[], slotId: string, itemId: string, size?: SizeLabel) =>
+  orders.reduce((n, o) => n + (o.slotId === slotId ? plateCount(o.lines, itemId, size) : 0), 0)
+export const cartRestaurant = (lines: CartLine[]) => (lines.length ? getItem(lines[0].itemId).restaurantId : null)
 
 export type Block = 'closed' | 'soldOut' | 'paused' | null
 /** Why an item can't be ordered right now, or null when it can. */
@@ -121,7 +131,11 @@ export const orderBlock = (s: DemoState, slotId: string, itemId: string, qty = 1
   return null
 }
 
-const STORAGE_KEY = 'campus-mode-demo-v1'
+/** Why the cart can't be paid for right now, or null when it can. */
+export const cartBlock = (s: DemoState): Block =>
+  s.cart.map((l) => orderBlock(s, s.view.slotId, l.itemId, plateCount(s.cart, l.itemId))).find(Boolean) ?? null
+
+const STORAGE_KEY = 'campus-mode-demo-v2'
 
 export const useStore = create<DemoState & Actions>()(
   persist(
@@ -134,12 +148,18 @@ export const useStore = create<DemoState & Actions>()(
       return {
         ...initialState(),
 
-        placeOrder: (itemId, size, qty = 1) => {
+        setCartQty: (itemId, size, qty) =>
+          set((s) => {
+            const cart = cartRestaurant(s.cart) === getItem(itemId).restaurantId ? s.cart : []
+            const same = (l: CartLine) => l.itemId === itemId && l.size === size
+            if (qty < 1) return { cart: s.cart.filter((l) => !same(l)) }
+            return { cart: cart.some(same) ? cart.map((l) => (same(l) ? { ...l, qty } : l)) : [...cart, { itemId, size, qty }] }
+          }),
+        placeOrder: () => {
           const s = get()
-          const slotId = s.view.slotId
-          if (qty < 1 || orderBlock(s, slotId, itemId, qty)) return null
+          if (!s.cart.length || cartBlock(s)) return null
           const id = `demo-${s.orders.length + 1}`
-          set({ orders: [...s.orders, buildOrder(id, slotId, seed.demo.studentName, itemId, size, qty, s.clock, true)] })
+          set({ cart: [], orders: [...s.orders, buildOrder(id, s.view.slotId, seed.demo.studentName, s.cart, s.clock, true)] })
           return id
         },
         addFakeOrders: (n) => {
@@ -150,7 +170,7 @@ export const useStore = create<DemoState & Actions>()(
             if (orderBlock(s, seed.demo.slotId, next.itemId)) { set({ extraIndex }); continue }
             set({
               extraIndex,
-              orders: [...s.orders, buildOrder(`extra-${extraIndex}`, seed.demo.slotId, next.studentName, next.itemId, next.size, 1, s.clock)],
+              orders: [...s.orders, buildOrder(`extra-${extraIndex}`, seed.demo.slotId, next.studentName, [{ itemId: next.itemId, size: next.size, qty: 1 }], s.clock)],
             })
           }
         },
@@ -172,7 +192,7 @@ export const useStore = create<DemoState & Actions>()(
           set((s) => {
             const order = s.orders.find((o) => o.id === orderId)
             if (order?.status !== 'COLLECTED') return s
-            const rid = getItem(order.itemId).restaurantId
+            const rid = getItem(order.lines[0].itemId).restaurantId
             const { yes, total } = s.accuracy[rid]
             return {
               orders: s.orders.map((o) => (o.id === orderId ? { ...o, status: 'RATED', portionCheck: answer } : o)),

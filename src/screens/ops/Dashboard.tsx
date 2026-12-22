@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, LabelList, Line, LineChart, ReferenceDot, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from 'recharts'
 import { rupees } from '../../components/ui'
 import { config, getHostel, getSize, seed } from '../../data'
-import { breakEvenBatch, contributionPerOrder, normalTotal, riderCostPerOrder, savingShare } from '../../lib/economics'
+import { breakEvenBatch, contributionPerOrder, itemsValue, normalTotal, riderCostPerOrder, savingShare } from '../../lib/economics'
 import { accuracyLabel, useStore } from '../../store/useStore'
 
 const INK = '#1f2129', MUTED = '#5f6270', LINE = '#dfe0e6', LEAF = '#0f7a55', ALERT = '#b3261e'
@@ -15,10 +15,10 @@ export default function Dashboard() {
   const batch = orders.filter((o) => o.slotId === seed.demo.slotId)
   const n = batch.length
   const mean = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.length
-  // Item value per order, so orders with more than one plate count correctly.
-  const itemValue = mean(batch.map((o) => o.lockedItemPrice * o.qty))
+  // Item value per order, so orders with more than one dish count correctly.
+  const itemValue = mean(batch.map((o) => itemsValue(o.lines)))
   const campus = mean(batch.map((o) => o.total))
-  const normal = mean(batch.map((o) => normalTotal(getSize(o.itemId, o.size).normalPrice * o.qty, config)))
+  const normal = mean(batch.map((o) => normalTotal(o.lines.reduce((sum, l) => sum + getSize(l.itemId, l.size).normalPrice * l.qty, 0), config)))
   const breakEven = breakEvenBatch(itemValue, config)
   const paysRider = Math.ceil(breakEven)
   const uncollected = batch.filter((o) => o.isDemoUser && o.status === 'AT_PICKUP' && slotStatus[o.slotId] === 'CLOSED')

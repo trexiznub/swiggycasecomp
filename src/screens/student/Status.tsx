@@ -12,13 +12,13 @@ export default function Status() {
   const { orders, slotStatus, collect, setView } = useStore()
   const order = latestDemoOrder(orders)
   if (!order) return null
-  const item = getItem(order.itemId)
+  const restaurant = getRestaurant(getItem(order.lines[0].itemId).restaurantId)
   const slot = getSlot(order.slotId)
   const gate = getHostel(slot.hostelId).pickupPoint
   const at = flow.indexOf(order.status)
   const missed = order.status === 'AT_PICKUP' && slotStatus[slot.id] === 'CLOSED'
   const steps = [
-    ['Ordered', `${getRestaurant(item.restaurantId).name} has your order`],
+    ['Ordered', `${restaurant.name} has your order`],
     ['Batch locked', at < 1 ? `At ${formatTime(slot.cutoff)}` : 'The kitchen is cooking the whole batch'],
     ['Batch picked up', at < 2 ? `Around ${formatTime(slot.readyBy)}` : 'One rider is bringing everyone’s orders'],
     [at < 3 ? 'At pickup point' : `At ${gate}`, formatWindow(slot.pickupStart, slot.pickupEnd)],
@@ -29,7 +29,7 @@ export default function Status() {
       <div className="flex-1 overflow-y-auto pb-4">
         <RouteScene status={order.status} letter={getHostel(slot.hostelId).letter} />
         <div className="px-4 pt-4">
-        <h2 className="text-lg font-semibold">{order.qty > 1 && `${order.qty} × `}{item.name}, {order.size}</h2>
+        <h2 className="text-lg leading-snug font-semibold">{order.lines.map((l) => <span key={l.itemId + l.size} className="block">{l.qty > 1 && `${l.qty} × `}{getItem(l.itemId).name}, {l.size}</span>)}</h2>
         <p className="text-sm text-muted">Paid {rupees(order.total)}, price locked</p>
 
         {order.status === 'AT_PICKUP' && (

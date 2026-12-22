@@ -21,7 +21,7 @@ Open the address it prints (usually http://localhost:5173).
 ## Demo run
 
 1. Reset demo, then See the menu.
-2. Steamed Veg Momos, Large, Add, Pay ₹164. Momo Point's count goes up.
+2. Steamed Veg Momos, Large, Add, View cart, Pay ₹164. Momo Point's count goes up. (To show a bigger order, add more Momo Point dishes first; the fees are charged once.)
 3. Jump to cutoff, then Mark batch ready.
 4. Jump to pickup. Code B-47 appears. Tap I've collected.
 5. Answer Yes. Momo Point goes from 94% to 95%.

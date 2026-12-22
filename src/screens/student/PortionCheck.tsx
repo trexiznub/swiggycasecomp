@@ -10,18 +10,23 @@ export default function PortionCheck() {
   const [photo, setPhoto] = useState(false)
   const order = latestDemoOrder(orders)
   if (!order) return null
-  const item = getItem(order.itemId)
-  const restaurant = getRestaurant(item.restaurantId)
+  const { lines } = order
+  const restaurant = getRestaurant(getItem(lines[0].itemId).restaurantId)
   const answer = 'rounded-xl border-2 border-ink py-4 text-base font-semibold hover:bg-mist'
   return (
     <>
       <TopBar title="Portion check" back="status" />
       <div className="flex-1 overflow-y-auto pb-6">
-        <div className="relative grid h-52 place-items-center overflow-hidden bg-brand"><div className="absolute size-60 rounded-full bg-flame" /><DishArt item={item} size={order.size} className="relative w-44" /></div>
+        <div className="relative grid h-52 place-items-center overflow-hidden bg-brand"><div className="absolute size-60 rounded-full bg-flame" /><div className="relative flex items-center justify-center gap-2 px-4">
+          {lines.slice(0, 3).map((l) => <DishArt key={l.itemId + l.size} item={getItem(l.itemId)} size={l.size} className={['w-44', 'w-36', 'w-24'][Math.min(lines.length, 3) - 1]} />)}</div></div>
         <div className="px-4 pt-5">
         <h2 className="font-ticket text-[40px] leading-none font-bold">Was it as described?</h2>
-        <p className="pt-2 pb-4 text-[15px] text-muted">{item.name}, {order.size} from {restaurant.name}</p>
-        <PortionFacts facts={getSize(item.id, order.size).portionFacts} />
+        {lines.map((l) => (
+          <div key={l.itemId + l.size} className="pt-2">
+            <p className="pb-2 text-[15px] text-muted">{getItem(l.itemId).name}, {l.size}{lines.length === 1 && ` from ${restaurant.name}`}</p>
+            <PortionFacts facts={getSize(l.itemId, l.size).portionFacts} />
+          </div>
+        ))}
         {order.status === 'COLLECTED' && (
           <div className="mt-6 grid grid-cols-2 gap-3">
             <button className={answer} onClick={() => ratePortion(order.id, 'YES')}>Yes</button>

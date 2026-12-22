@@ -24,11 +24,13 @@ export interface Slot {
   /** Order count for slots outside the demo; only used in the Operations chart. */
   backgroundOrders: number
 }
+export interface CartLine { itemId: string; size: SizeLabel; qty: number }
+/** lockedItemPrice is the unit price fixed at payment. Never recalculate. */
+export interface OrderLine extends CartLine { lockedItemPrice: number }
 export interface Order {
   id: string; slotId: string; studentName: string; isDemoUser: boolean
-  itemId: string; size: SizeLabel; qty: number
-  /** Unit price fixed at payment. Never recalculate. */
-  lockedItemPrice: number
+  /** One or more dishes, all from the same restaurant. */
+  lines: OrderLine[]
   dropFee: number; platformFee: number; total: number
   status: OrderStatus; pickupCode: string | null; portionCheck: PortionAnswer | null
   /** Demo-clock minutes since midnight. */

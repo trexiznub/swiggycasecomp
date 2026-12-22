@@ -3,7 +3,7 @@ import { DishArt } from '../../components/DishArt'
 import { SourceBadge } from '../../components/ui'
 import { getHostel, getItem, getRestaurant, getSlot, seed } from '../../data'
 import { formatLeft, formatTime, toMinutes } from '../../store/clock'
-import { accuracyLabel, useStore } from '../../store/useStore'
+import { accuracyLabel, cartRestaurant, platesOrdered, useStore } from '../../store/useStore'
 import type { SizeLabel } from '../../types'
 
 export default function BatchConsole({ initialId }: { initialId: string }) {
@@ -12,9 +12,8 @@ export default function BatchConsole({ initialId }: { initialId: string }) {
   const restaurant = getRestaurant(id)
   const slot = getSlot(seed.demo.slotId)
   const status = slotStatus[slot.id]
-  const mine = orders.filter((o) => o.slotId === slot.id && getItem(o.itemId).restaurantId === id)
-  const plates = (itemId: string, size?: SizeLabel) =>
-    mine.reduce((n, o) => n + (o.itemId === itemId && (!size || o.size === size) ? o.qty : 0), 0)
+  const mine = orders.filter((o) => o.slotId === slot.id && cartRestaurant(o.lines) === id)
+  const plates = (itemId: string, size?: SizeLabel) => platesOrdered(orders, slot.id, itemId, size)
   const dishes = seed.items.filter((i) => i.restaurantId === id)
   const total = dishes.reduce((n, d) => n + plates(d.id), 0)
   const tickets = mine.slice(-4).reverse()
@@ -63,8 +62,9 @@ export default function BatchConsole({ initialId }: { initialId: string }) {
             {tickets.map((o) => (
               <li key={o.id} className={`torn px-3 pt-2 pb-3.5 text-ink ${o.id.startsWith('seed') ? 'bg-white' : 'drop bg-peach'}`}>
                 <p className="font-ticket text-xl leading-tight font-bold">{o.studentName}</p>
-                <p className="text-[13px] leading-tight">{o.qty > 1 && `${o.qty} × `}{getItem(o.itemId).name}</p>
-                <p className="text-[13px] font-bold">{o.size}</p>
+                {o.lines.map((l) => (
+                  <p key={l.itemId + l.size} className="pb-0.5 text-[13px] leading-tight">{l.qty > 1 && `${l.qty} × `}{getItem(l.itemId).name}, <b>{l.size}</b></p>
+                ))}
               </li>
             ))}
           </ul>

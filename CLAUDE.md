@@ -31,6 +31,7 @@ Run test and build after changes, then click through the demo run in README.md.
 
 ## Rules
 
+- One order holds dishes from one restaurant, because each kitchen packs its own batch. Drop and platform fees are charged once per order.
 - `lockedItemPrice` and `total` are set at payment and never recalculated.
 - Never show a discount % on menu cards. The normal price appears only at checkout and in Operations.
 - Never charge more for a small batch; Operations shows it red instead.

@@ -12,6 +12,22 @@ export const TopBar = ({ title, back }: { title: string; back: StudentScreen }) 
   )
 }
 
+export const MAX_PER_DISH = 5
+
+/** Minus, count, plus. Going below one removes the dish. */
+export const Stepper = ({ name, qty, canAdd, disabled = false, onChange }: {
+  name: string; qty: number; canAdd: boolean; disabled?: boolean; onChange: (qty: number) => void
+}) => {
+  const step = 'grid size-10 place-items-center text-xl font-semibold hover:bg-peach/40 disabled:text-steam disabled:hover:bg-transparent'
+  return (
+    <div role="group" aria-label={`Quantity of ${name}`} className="flex shrink-0 items-center overflow-hidden rounded-lg border border-brand bg-brand-soft text-brand">
+      <button className={step} aria-label={`One fewer ${name}`} disabled={disabled} onClick={() => onChange(qty - 1)}>−</button>
+      <span aria-live="polite" className="w-5 text-center font-semibold text-ink">{qty}</span>
+      <button className={step} aria-label={`One more ${name}`} disabled={disabled || !canAdd || qty >= MAX_PER_DISH} onClick={() => onChange(qty + 1)}>+</button>
+    </div>
+  )
+}
+
 /** e.g. "Batch closed. Next batch: Lunch tomorrow, order by 11:30 am" */
 export const useClosedMessage = (slotId: string) => {
   const status = useStore((s) => s.slotStatus)

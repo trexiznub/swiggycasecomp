@@ -2,20 +2,28 @@ import { useState } from 'react'
 import { DishArt } from '../../components/DishArt'
 import DishPhoto from '../../components/DishPhoto'
 import { PortionFacts, SourceBadge, VegMark, rupees } from '../../components/ui'
-import { getRestaurant, seed } from '../../data'
-import { accuracyLabel, orderBlock, useStore } from '../../store/useStore'
+import { getItem, getRestaurant, getSize, seed } from '../../data'
+import { accuracyLabel, cartRestaurant, orderBlock, plateCount, useStore } from '../../store/useStore'
 import type { MenuItem, SizeLabel } from '../../types'
-import { TopBar, useClosedMessage } from './shared'
+import { Stepper, TopBar, useClosedMessage } from './shared'
 
 const cuisines = ['All', ...new Set(seed.items.map((i) => i.cuisine))]
 
-function ItemCard({ item }: { item: MenuItem }) {
+interface Pick { item: MenuItem; size: SizeLabel }
+
+function ItemCard({ item, onSwitch }: { item: MenuItem; onSwitch: (pick: Pick) => void }) {
   const state = useStore()
   const [size, setSize] = useState<SizeLabel>(item.sizes[0].label)
   const chosen = item.sizes.find((s) => s.label === size)!
   const restaurant = getRestaurant(item.restaurantId)
   const accuracy = accuracyLabel(state.accuracy[restaurant.id])
-  const block = orderBlock(state, state.view.slotId, item.id)
+  const { cart, setCartQty } = state
+  const qty = plateCount(cart, item.id, size)
+  const block = orderBlock(state, state.view.slotId, item.id, plateCount(cart, item.id) + 1)
+  const add = () => {
+    if (cart.length && cartRestaurant(cart) !== item.restaurantId) onSwitch({ item, size })
+    else setCartQty(item.id, size, 1)
+  }
   return (
     <li className="rise border-b border-line py-4">
       <div className="flex items-center gap-3.5">
@@ -42,19 +50,23 @@ function ItemCard({ item }: { item: MenuItem }) {
             ))}
           </div>
         ) : <span className="text-sm text-muted">One size</span>}
-        <button disabled={!!block} aria-label={`Add ${item.name}, ${size}`}
-          onClick={() => state.setView({ screen: 'checkout', itemId: item.id, size, qty: 1 })}
+        {qty > 0 ? <Stepper name={`${item.name}, ${size}`} qty={qty} canAdd={!block} onChange={(n) => setCartQty(item.id, size, n)} /> : <button disabled={!!block} aria-label={`Add ${item.name}, ${size}`}
+          onClick={add}
           className="rounded-lg bg-brand px-6 py-2 font-semibold text-white transition-transform hover:bg-brand-deep active:scale-95 disabled:bg-mist disabled:px-3 disabled:text-sm disabled:text-muted">
           {block === 'soldOut' ? 'Sold out for this batch' : block === 'paused' ? 'Not taking orders' : block ? 'Closed' : 'Add'}
-        </button>
+        </button>}
       </div>
     </li>
   )
 }
 
 export default function Menu() {
-  const slotId = useStore((s) => s.view.slotId)
-  const [cuisine, setCuisine] = useState('All')
+  const { cart, view: { slotId }, setView, setCartQty } = useStore()
+  // Coming back with a cart opens on that kitchen's dishes, since those are the ones that can join it.
+  const [cuisine, setCuisine] = useState(cart.length ? getItem(cart[0].itemId).cuisine : 'All')
+  const [pending, setPending] = useState<Pick | null>(null)
+  const count = cart.reduce((n, l) => n + l.qty, 0)
+  const value = cart.reduce((sum, l) => sum + getSize(l.itemId, l.size).campusPrice * l.qty, 0)
   const closed = useClosedMessage(slotId)
   return (
     <>
@@ -68,8 +80,25 @@ export default function Menu() {
       {closed && <p role="status" className="bg-brand-soft px-4 py-2.5 text-sm font-semibold">{closed}</p>}
       <ul className="flex-1 overflow-y-auto px-4">
         <li className="pt-3 text-sm text-muted">Photos show the dish. Drawings show your portion.</li>
-        {seed.items.filter((i) => cuisine === 'All' || i.cuisine === cuisine).map((i) => <ItemCard key={i.id} item={i} />)}
+        {seed.items.filter((i) => cuisine === 'All' || i.cuisine === cuisine).map((i) => <ItemCard key={i.id} item={i} onSwitch={setPending} />)}
       </ul>
+      {pending && count > 0 ? (
+        <div role="alertdialog" aria-labelledby="switch-title" className="rise border-t border-line bg-white p-4">
+          <p id="switch-title" className="text-lg font-semibold">Start a new cart?</p>
+          <p className="pt-0.5 pb-3 text-[15px] text-muted">One order comes from one kitchen. Your {getRestaurant(cartRestaurant(cart)!).name} dishes will be removed.</p>
+          <div className="grid grid-cols-2 gap-2.5">
+            <button onClick={() => setPending(null)} className="rounded-xl border border-line py-3 font-semibold hover:border-ink">Keep my cart</button>
+            <button onClick={() => { setCartQty(pending.item.id, pending.size, 1); setPending(null) }} className="rounded-xl bg-brand py-3 font-semibold text-white hover:bg-brand-deep">Start new cart</button>
+          </div>
+        </div>
+      ) : count > 0 && (
+        <div className="rise px-3 pt-2 pb-3">
+          <button onClick={() => setView({ screen: 'checkout' })} className="flex w-full items-center justify-between rounded-xl bg-ink px-4 py-3 text-left text-white transition-transform active:scale-[.98]">
+            <span className="font-semibold">{count} {count === 1 ? 'item' : 'items'}, {rupees(value)}</span>
+            <span className="font-semibold">View cart →</span>
+          </button>
+        </div>
+      )}
     </>
   )
 }
