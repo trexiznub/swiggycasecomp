@@ -5,7 +5,7 @@ import { config, getHostel, getSize, seed } from '../../data'
 import { breakEvenBatch, contributionPerOrder, normalTotal, riderCostPerOrder, savingShare } from '../../lib/economics'
 import { accuracyLabel, useStore } from '../../store/useStore'
 
-const INK = '#17211c', MUTED = '#59655e', LINE = '#d8ded9', LEAF = '#14704a', ALERT = '#b3261e'
+const INK = '#1f2129', MUTED = '#5f6270', LINE = '#dfe0e6', LEAF = '#0f7a55', ALERT = '#b3261e'
 const tick = { fill: MUTED, fontSize: 13 }
 
 export default function Dashboard() {
@@ -20,6 +20,7 @@ export default function Dashboard() {
   const campus = mean(batch.map((o) => o.total))
   const normal = mean(batch.map((o) => normalTotal(getSize(o.itemId, o.size).normalPrice * o.qty, config)))
   const breakEven = breakEvenBatch(itemValue, config)
+  const paysRider = Math.ceil(breakEven)
   const uncollected = batch.filter((o) => o.isDemoUser && o.status === 'AT_PICKUP' && slotStatus[o.slotId] === 'CLOSED')
 
   const size = picked ?? Math.min(30, n)
@@ -38,36 +39,47 @@ export default function Dashboard() {
     ['Average student price', rupees(campus), `${rupees(normal)} ordered normally, ${Math.round(savingShare(campus, normal) * 100)}% saved`],
     ['Swiggy contribution per order', rupees(contributionPerOrder(itemValue, n, config), 1), 'after paying the rider'],
   ]
-  const panel = 'rounded-2xl bg-white p-5'
+  const panel = 'min-w-0 rounded-3xl bg-white p-4 sm:p-6'
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-bold">Campus batches, today</h1>
-        <p className="rounded-md bg-turmeric/40 px-2.5 py-1 text-sm font-semibold">All money figures are illustrative assumptions</p>
+      <div className="overflow-hidden rounded-3xl bg-kitchen text-white">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-5 sm:px-6">
+        <h1 className="text-lg font-semibold">Campus batches, today</h1>
+        <p className="rounded-md bg-peach px-2.5 py-1 text-sm font-semibold text-ink">All money figures are illustrative assumptions</p>
       </div>
+      <p className="max-w-[20ch] px-4 pt-3 pb-5 sm:px-6 font-ticket text-[clamp(34px,5.2vw,60px)] leading-[.95] font-bold text-balance md:max-w-none">{n >= breakEven
+        ? `The first ${paysRider} orders pay the rider. The other ${n - paysRider} earn.`
+        : `Tonight’s batch needs ${paysRider - n} more to pay the rider.`}</p>
 
-      <dl className="grid grid-cols-2 overflow-hidden rounded-2xl bg-white md:grid-cols-5">
+      <dl className="grid grid-cols-2 border-t border-kitchen-line md:grid-cols-5">
         {cards.map(([label, value, note]) => (
-          <div key={label} className="border-line p-4 not-last:border-r">
-            <dt className="text-sm text-muted">{label}</dt>
-            <dd className="pt-1 font-ticket text-[42px] leading-none font-semibold">{value}</dd>
-            <dd className="pt-1.5 text-sm text-muted">{note}</dd>
+          <div key={label} className="border-kitchen-line px-4 py-4 not-last:border-r max-md:last:col-span-2 max-md:nth-[2n]:border-r-0 max-md:nth-[n+3]:border-t lg:px-6">
+            <dt className="text-sm text-steam">{label}</dt>
+            <dd className="pt-1 font-ticket text-4xl leading-none font-bold lg:text-5xl">{value}</dd>
+            <dd className="pt-1.5 text-sm text-steam">{note}</dd>
           </div>
         ))}
       </dl>
+      </div>
       {uncollected.length > 0 && <p role="status" className="rounded-xl bg-alert-soft px-4 py-3 font-semibold text-alert">Uncollected: {uncollected.map((o) => `${o.pickupCode} (${o.studentName})`).join(', ')}</p>}
 
       <div className="grid gap-4 lg:grid-cols-2">
         <section className={panel}>
-          <h2 className="text-lg font-semibold">What batch size does to the economics</h2>
+          <h2 className="font-ticket text-[28px] leading-tight font-bold">What batch size does to the economics</h2>
           <div className="flex items-center gap-4 pt-3">
             <label htmlFor="size" className="text-sm whitespace-nowrap">Orders per batch</label>
             <input id="size" type="range" min={3} max={30} value={size} onChange={(e) => setPicked(Number(e.target.value))} className="w-full accent-brand" />
             <output htmlFor="size" className="w-9 text-right font-ticket text-4xl leading-none font-semibold">{size}</output>
           </div>
+          <div aria-hidden="true" className="grid gap-[3px] pt-3" style={{ gridTemplateColumns: 'repeat(30, minmax(0, 1fr))' }}>
+            {Array.from({ length: 30 }, (_, i) => (
+              <span key={i} className={`h-9 rounded-[4px] transition-colors ${i >= size ? 'bg-mist' : contribution < 0 ? 'bg-alert' : i < paysRider ? 'bg-brand' : 'bg-leaf'}`} />
+            ))}
+          </div>
+          <p className="pt-1.5 text-sm text-muted">{contribution < 0 ? `${paysRider - size} more ${paysRider - size === 1 ? 'order' : 'orders'} needed to pay the rider` : <><b className="text-brand">{paysRider}</b> pay the rider, <b className="text-leaf">{size - paysRider}</b> earn</>}</p>
           <div className="flex flex-wrap gap-x-8 gap-y-1 pt-3">
-            <p className="text-sm text-muted">Rider cost per order <b className="pl-1 font-ticket text-2xl text-ink">{rupees(riderCostPerOrder(size, config), 1)}</b></p>
-            <p className="text-sm text-muted">Swiggy contribution <b className={`pl-1 font-ticket text-2xl ${contribution < 0 ? 'text-alert' : 'text-leaf'}`}>{rupees(contribution, 1)}</b></p>
+            <p className="text-sm text-muted">Rider cost per order <b className="pl-1 font-ticket text-3xl text-ink">{rupees(riderCostPerOrder(size, config), 1)}</b></p>
+            <p className="text-sm text-muted">Swiggy contribution <b className={`pl-1 font-ticket text-3xl ${contribution < 0 ? 'text-alert' : 'text-leaf'}`}>{rupees(contribution, 1)}</b></p>
           </div>
           <div className="h-56 pt-2">
             <ResponsiveContainer>
@@ -85,11 +97,11 @@ export default function Dashboard() {
         </section>
 
         <section className={panel}>
-          <h2 className="text-lg font-semibold">Orders per batch against break-even</h2>
+          <h2 className="font-ticket text-[28px] leading-tight font-bold">Orders per batch against break-even</h2>
           <p className="pt-1 text-sm text-muted">{weak.length ? <><b className="text-alert">Below break-even: {weak.map((s) => s.name).join(', ')}.</b> It is still delivered at the same student price.</> : 'Every batch covers its rider.'}</p>
-          <div className="h-72 pt-3">
+          <div className="h-72 pt-3 lg:h-[340px]">
             <ResponsiveContainer>
-              <BarChart data={slots} margin={{ top: 20, right: 78, bottom: 0, left: 0 }}>
+              <BarChart data={slots} margin={{ top: 20, right: 72, bottom: 0, left: 0 }}>
                 <CartesianGrid vertical={false} stroke={LINE} />
                 <XAxis dataKey="name" tick={tick} tickLine={false} axisLine={{ stroke: LINE }} interval={0} />
                 <YAxis width={30} tick={tick} tickLine={false} axisLine={false} allowDecimals={false} />
@@ -105,12 +117,12 @@ export default function Dashboard() {
       </div>
 
       <section className={panel}>
-        <h2 className="text-lg font-semibold">Portion accuracy by restaurant</h2>
+        <h2 className="font-ticket text-[28px] leading-tight font-bold">Portion accuracy by restaurant</h2>
         <table className="mt-2 w-full text-[15px]">
-          <thead><tr className="text-left text-sm text-muted"><th className="py-1.5 font-medium">Restaurant</th><th className="font-medium">Cuisine</th><th className="text-right font-medium">Checks</th><th className="text-right font-medium">As described</th></tr></thead>
+          <thead><tr className="text-left text-sm text-muted"><th className="py-1.5 font-medium">Restaurant</th><th className="hidden font-medium sm:table-cell">Cuisine</th><th className="text-right font-medium">Checks</th><th className="text-right font-medium">As described</th></tr></thead>
           <tbody>
             {[...seed.restaurants].sort((a, b) => accuracy[b.id].yes / accuracy[b.id].total - accuracy[a.id].yes / accuracy[a.id].total).map((r) => (
-              <tr key={r.id} className="border-t border-line"><td className="py-2 font-semibold">{r.name}</td><td className="text-muted">{r.cuisine}</td><td className="text-right">{accuracy[r.id].total}</td><td className="text-right font-semibold">{accuracyLabel(accuracy[r.id])}</td></tr>
+              <tr key={r.id} className="border-t border-line"><td className="py-2 font-semibold">{r.name}</td><td className="hidden text-muted sm:table-cell">{r.cuisine}</td><td className="text-right">{accuracy[r.id].total}</td><td className="pl-6 text-right font-semibold whitespace-nowrap"><span aria-hidden="true" className="mr-3 hidden h-2.5 w-[min(16vw,180px)] align-middle sm:inline-block overflow-hidden rounded-full bg-mist"><span className="block h-full rounded-full bg-leaf" style={{ width: `${(accuracy[r.id].yes / accuracy[r.id].total) * 100}%` }} /></span>{accuracyLabel(accuracy[r.id])}</td></tr>
             ))}
           </tbody>
         </table>

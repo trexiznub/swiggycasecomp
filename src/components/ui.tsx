@@ -27,5 +27,5 @@ export const SourceBadge = ({ source }: { source: Restaurant['source'] }) =>
   source === 'swiggy-mcp' ? <span className="rounded bg-mist px-1.5 text-xs text-muted">Restaurant data: Swiggy Food MCP</span> : null
 
 export const PrimaryButton = ({ children, ...props }: { children: ReactNode } & React.ButtonHTMLAttributes<HTMLButtonElement>) => (
-  <button {...props} className="w-full rounded-xl bg-brand px-4 py-3.5 text-base font-semibold text-white hover:bg-[#b03a00] disabled:bg-line disabled:text-muted">{children}</button>
+  <button {...props} className="w-full rounded-xl bg-brand px-4 py-3.5 text-base font-semibold text-white transition-transform hover:bg-brand-deep active:scale-[.98] disabled:bg-line disabled:text-muted">{children}</button>
 )

@@ -1,3 +1,4 @@
+import RouteScene from '../../components/RouteScene'
 import { PrimaryButton, Simulated, rupees } from '../../components/ui'
 import { getHostel, getItem, getRestaurant, getSlot } from '../../data'
 import { formatTime, formatWindow } from '../../store/clock'
@@ -25,20 +26,22 @@ export default function Status() {
   return (
     <>
       <TopBar title="Your order" back="home" />
-      <div className="flex-1 overflow-y-auto px-4 py-4">
+      <div className="flex-1 overflow-y-auto pb-4">
+        <RouteScene status={order.status} letter={getHostel(slot.hostelId).letter} />
+        <div className="px-4 pt-4">
         <h2 className="text-lg font-semibold">{order.qty > 1 && `${order.qty} × `}{item.name}, {order.size}</h2>
         <p className="text-sm text-muted">Paid {rupees(order.total)}, price locked</p>
 
         {order.status === 'AT_PICKUP' && (
-          <section className="mt-4 rounded-2xl bg-turmeric px-4 py-4 text-center">
+          <section className="pop torn mt-3 rounded-t-2xl bg-brand px-4 pt-3 pb-6 text-center text-white">
             <p className="font-semibold">Show this code at {gate}</p>
-            <p className="py-1 font-ticket text-8xl leading-none font-semibold">{order.pickupCode}</p>
+            <p className="py-1 font-ticket text-[104px] leading-[.95] font-bold">{order.pickupCode}</p>
             <p className="text-sm">{missed ? 'Pickup window has ended' : `Collect ${formatWindow(slot.pickupStart, slot.pickupEnd)}`}</p>
           </section>
         )}
         {at >= 4 && <p className="mt-4 rounded-2xl bg-leaf-soft px-4 py-4 text-lg font-semibold text-leaf">Collected. Enjoy your meal!</p>}
 
-        <ol className="mt-5">
+        <ol className="mt-4">
           {steps.map(([title, detail], i) => {
             const done = i <= at
             return (
@@ -50,6 +53,7 @@ export default function Status() {
             )
           })}
         </ol>
+        </div>
       </div>
       <div className="border-t border-line px-4 pt-3 pb-4 text-center text-sm text-muted">
         {order.status === 'AT_PICKUP' && !missed && <><PrimaryButton onClick={() => { collect(order.id); setView({ screen: 'check' }) }}>I’ve collected</PrimaryButton><p className="pt-2 text-xs"><Simulated /> Pickup code</p></>}

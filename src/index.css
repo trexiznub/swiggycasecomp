@@ -3,28 +3,47 @@
 @theme {
   --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
   --font-ticket: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --color-ink: #17211c;
-  --color-muted: #59655e;
-  --color-line: #d8ded9;
-  --color-mist: #edf0ed;
-  --color-brand: #cf4500;
-  --color-brand-soft: #fdeee5;
-  --color-leaf: #14704a;
-  --color-leaf-soft: #e2f2e9;
+  /* One scheme: orange, charcoal, white and greys. Green only means "good", red only "below break-even". */
+  --color-ink: #1f2129;
+  --color-muted: #5f6270;
+  --color-line: #dfe0e6;
+  --color-mist: #f2f2f5;
+  --color-brand: #d64300;
+  --color-brand-deep: #b03600;
+  --color-flame: #ff5200;
+  --color-peach: #ffc7a8;
+  --color-brand-soft: #fff1e9;
+  --color-leaf: #0f7a55;
+  --color-leaf-soft: #e4f4ed;
   --color-alert: #b3261e;
   --color-alert-soft: #fbe9e7;
-  --color-kitchen: #17241e;
-  --color-kitchen-2: #21322a;
-  --color-kitchen-line: #3a4d43;
-  --color-steam: #b5c4bb;
-  --color-turmeric: #f5be3d;
+  --color-kitchen: #1f2129;
+  --color-kitchen-2: #2c2f3a;
+  --color-kitchen-line: #434756;
+  --color-steam: #bfc2ce;
 }
 
 body { @apply bg-mist text-ink font-sans antialiased; font-variant-numeric: tabular-nums; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
-:focus-visible { outline: 3px solid var(--color-turmeric); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--color-flame); outline-offset: 2px; }
 
-@keyframes bump { 0% { background: var(--color-turmeric); color: var(--color-ink); } 100% { background: transparent; } }
+@keyframes bump { 0% { background: var(--color-peach); color: var(--color-ink); } 100% { background: transparent; } }
 .bump { animation: bump 1.6s ease-out; border-radius: 6px; }
-@media (prefers-reduced-motion: reduce) { .bump { animation: none; } }
+@keyframes steam { 0% { opacity: 0; transform: translateY(8px); } 40% { opacity: .75; } 100% { opacity: 0; transform: translateY(-10px); } }
+.steam { opacity: .5; animation: steam 2.8s ease-in-out infinite; }
+/* Screens slide the way you are going: forward from the right, back from the left. */
+@keyframes slide { from { opacity: 0; transform: translateX(var(--from)); } }
+.forward { --from: 36px; animation: slide .32s cubic-bezier(.2,.7,.2,1); }
+.back { --from: -36px; animation: slide .32s cubic-bezier(.2,.7,.2,1); }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+.rise { animation: rise .4s cubic-bezier(.2,.7,.2,1) backwards; }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } }
+.wipe { animation: wipe .5s cubic-bezier(.3,.7,.2,1); }
+@keyframes drop { 0% { opacity: 0; transform: translateY(-36px) rotate(-7deg); } 65% { transform: translateY(4px) rotate(1.5deg); } }
+.drop { animation: drop .55s ease-out; }
+@keyframes pop { 0% { opacity: 0; transform: scale(.8); } 60% { transform: scale(1.04); } }
+.pop { animation: pop .45s ease-out; }
+/* Torn paper edge along the bottom of tickets and receipts. */
+.torn { -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { DishArt, Steam } from '../../components/DishArt'
 import { PrimaryButton } from '../../components/ui'
 import { getHostel, getItem, getSlot, seed } from '../../data'
 import { formatLeft, formatTime, formatWindow, toMinutes } from '../../store/clock'
@@ -13,39 +14,54 @@ export default function Home() {
   const closed = useClosedMessage(slot.id)
   const count = orders.filter((o) => o.slotId === slot.id).length + slot.backgroundOrders
   const mine = latestDemoOrder(orders)
+  const faces = orders.filter((o) => o.slotId === slot.id).slice(-3)
   return (
-    <div className="flex-1 overflow-y-auto px-4 pb-5">
-      <div className="flex gap-1 border-b border-line text-sm" aria-hidden="true">
+    <div className="flex-1 overflow-y-auto pb-5">
+      <div className="relative overflow-hidden bg-brand px-4 pb-16 text-white">
+      <div className="absolute -right-16 -bottom-20 size-64 rounded-full bg-flame" />
+      <Steam className="absolute right-12 bottom-[132px] w-20" />
+      <DishArt item={getItem('momo-steam')} size="Regular" className="absolute -right-9 -bottom-9 w-48" />
+      <div className="relative">
+      <div className="flex gap-1 text-sm" aria-hidden="true">
         {['Food', 'Campus Mode', 'Instamart'].map((t) => (
-          <span key={t} className={`px-2.5 py-2.5 ${t === 'Campus Mode' ? 'border-b-[3px] border-brand font-semibold' : 'text-muted'}`}>{t}</span>
+          <span key={t} className={`px-2.5 py-2.5 ${t === 'Campus Mode' ? 'border-b-[3px] border-white font-semibold' : 'text-white/90'}`}>{t}</span>
         ))}
       </div>
-      <p className="pt-4 text-sm text-muted">{seed.campus.name}, {hostel.name}</p>
-      <h1 className="pt-1 text-[27px] leading-[1.15] font-bold text-balance">Order by {parseInt(formatTime(slot.cutoff))}, eat by {slot.name === 'Dinner' ? 9 : 2}</h1>
-      <p className="pt-1.5 text-[15px] text-muted">A filling meal at a price you know, waiting at your hostel gate.</p>
+      <p className="pt-4 text-sm">{seed.campus.name}, {hostel.name}</p>
+      <h1 className="pt-1 font-ticket text-[54px] leading-[.92] font-bold">Order by {parseInt(formatTime(slot.cutoff))},<br />eat by {slot.name === 'Dinner' ? 9 : 2}</h1>
+      <p className="max-w-[190px] pt-2.5 text-[15px] leading-snug">A filling meal at a price you know, waiting at your hostel gate.</p>
+      </div>
+      </div>
 
-      <div className="mt-4 grid grid-cols-2 rounded-xl bg-mist p-1 text-sm" role="group" aria-label="Choose a batch">
+      <div className="relative -mt-10 px-4">
+      <div className="grid grid-cols-2 rounded-t-2xl bg-ink p-1.5 text-sm text-white" role="group" aria-label="Choose a batch">
         {seed.slots.filter((s) => s.hostelId === hostel.id).map((s) => (
           <button key={s.id} aria-pressed={s.id === slot.id} onClick={() => setView({ slotId: s.id })}
-            className={`rounded-lg py-2 ${s.id === slot.id ? 'bg-white font-semibold' : 'text-muted'}`}>{s.name}</button>
+            className={`rounded-lg py-2 ${s.id === slot.id ? 'bg-white font-semibold text-ink' : 'text-steam'}`}>{s.name}</button>
         ))}
       </div>
 
-      <section className={`mt-3 rounded-2xl p-4 ${closed ? 'bg-mist' : 'bg-brand-soft'}`}>
+      <section className={`rounded-b-2xl p-4 ${closed ? 'bg-mist' : 'bg-brand-soft'}`}>
         <div className="flex items-baseline justify-between">
           <h2 className="text-lg font-semibold">{slot.name} batch</h2>
           <span className={`text-sm font-semibold ${closed ? 'text-muted' : 'text-brand'}`}>{closed ? 'Closed' : 'Open'}</span>
         </div>
         {!closed && (
-          <p className="pt-2 font-ticket text-5xl leading-none font-semibold">{formatLeft(toMinutes(slot.cutoff) - clock)}
+          <p className="pt-1 font-ticket text-6xl leading-none font-bold">{formatLeft(toMinutes(slot.cutoff) - clock)}
             <span className="pl-2 text-xl font-medium text-muted">left to order</span></p>
         )}
-        <dl className="mt-3 grid grid-cols-[72px_1fr] gap-y-1 text-[15px]">
-          <dt className="text-muted">Order by</dt><dd className="font-semibold">{formatTime(slot.cutoff)}</dd>
-          <dt className="text-muted">Pickup</dt><dd className="font-semibold">{formatWindow(slot.pickupStart, slot.pickupEnd)}</dd>
-          <dt className="text-muted">Where</dt><dd className="font-semibold">{hostel.pickupPoint}</dd>
+        <dl className="relative mt-4 grid grid-cols-[auto_1fr] gap-x-10 text-[15px] before:absolute before:top-[5px] before:right-0 before:left-0 before:h-0.5 before:bg-ink/20">
+          {[['Order by', formatTime(slot.cutoff)], ['Pickup', formatWindow(slot.pickupStart, slot.pickupEnd), hostel.pickupPoint]].map(([label, ...lines], i) => (
+            <div key={label} className={`relative pt-4 before:absolute before:top-0 before:left-0 before:size-3 before:rounded-full ${i ? 'before:bg-ink' : 'before:bg-brand'}`}>
+              <dt className="text-sm text-muted">{label}</dt>{lines.map((l) => <dd key={l} className="leading-snug font-semibold">{l}</dd>)}
+            </div>
+          ))}
         </dl>
-        <p className="mt-3 border-t border-ink/10 pt-3 text-[15px]"><b>{count} orders</b> from your hostel {closed ? 'in this batch' : 'so far'}</p>
+        <p className="mt-3 flex items-center gap-2.5 text-[15px]">
+          {faces.length > 0 && <span className="flex shrink-0 -space-x-2" aria-hidden="true">{faces.map((o, i) => (
+            <span key={o.id} className={`grid size-7 place-items-center rounded-full border-2 border-brand-soft text-xs font-bold ${['bg-peach', 'bg-ink text-white', 'bg-brand text-white'][i % 3]}`}>{o.studentName[0]}</span>
+          ))}</span>}
+          <span><b>{count} orders</b> from your hostel {closed ? 'in this batch' : 'so far'}</span></p>
         <div className="pt-3">
           {closed ? <p className="text-[15px] font-semibold">{closed}</p>
             : <PrimaryButton onClick={() => setView({ screen: 'menu' })}>See the menu</PrimaryButton>}
@@ -60,6 +76,7 @@ export default function Home() {
       )}
       <button onClick={() => setNote(true)} className="mt-4 text-sm text-muted underline underline-offset-4">Order normally instead</button>
       {note && <p role="status" className="pt-1.5 text-sm text-muted">Regular Swiggy ordering stays available. It isn’t part of this prototype.</p>}
+      </div>
     </div>
   )
 }

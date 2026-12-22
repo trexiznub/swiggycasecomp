@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:pages": "tsc -b && vite build --base=/swiggycasecomp/ && cd dist && cp index.html 404.html && cp index.html student.html && cp index.html ops.html",
+    "build:pages": "tsc -b && vite build --base=/swiggycasecomp/ && cd dist && cp index.html 404.html && cp index.html student.html && cp index.html ops.html && cp index.html credits.html",
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run"

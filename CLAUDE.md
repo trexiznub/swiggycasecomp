@@ -22,6 +22,13 @@ Run test and build after changes, then click through the demo run in README.md.
 - `src/data/seed.json`: all names, prices and sample orders.
 - If you change the shape of the stored state, bump `STORAGE_KEY`.
 
+## Design
+
+- One palette, in `src/index.css`: orange, charcoal, white and greys. Green only means "good"; red only "below break-even". Don't add other accent colours.
+- `DishArt.tsx` draws each plate from its Portion Facts, so piece counts match the size chosen. If the facts change, check the drawing.
+- `src/data/photos.json`: dish photos, loaded from Wikimedia Commons. Most licences need attribution, so keep `/credits` in step. A dish without a photo, or offline, shows its drawing.
+- Keep motion short; it is switched off for people who prefer reduced motion.
+
 ## Rules
 
 - `lockedItemPrice` and `total` are set at payment and never recalculated.

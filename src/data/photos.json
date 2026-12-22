@@ -1,0 +1,154 @@
+{
+  "momo-steam": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/A_plate_of_steaming_momo%2C_Xiahe.jpg/500px-A_plate_of_steaming_momo%2C_Xiahe.jpg",
+    "title": "A plate of steaming momo, Xiahe",
+    "author": "cardboardbird",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_plate_of_steaming_momo,_Xiahe.jpg"
+  },
+  "momo-fried": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Fried_momos_of_Salem.jpg/500px-Fried_momos_of_Salem.jpg",
+    "title": "Fried momos of Salem",
+    "author": "Thamizhpparithi Maari",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fried_momos_of_Salem.jpg"
+  },
+  "momo-chicken": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Chicken_Momo_with_Mint_sauce_at_Miss_India_Mong_Kok_Curry_House.jpg/500px-Chicken_Momo_with_Mint_sauce_at_Miss_India_Mong_Kok_Curry_House.jpg",
+    "title": "Chicken Momo with Mint sauce at Miss India Mong Kok Curry House",
+    "author": "Peachyeung316",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_Momo_with_Mint_sauce_at_Miss_India_Mong_Kok_Curry_House.jpg"
+  },
+  "biryani-chicken": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Chicken_Biriyani_-_Mughlai_cuisine-2.jpg/500px-Chicken_Biriyani_-_Mughlai_cuisine-2.jpg",
+    "title": "Chicken Biriyani - Mughlai cuisine-2",
+    "author": "Sarkar Sayantan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_Biriyani_-_Mughlai_cuisine-2.jpg"
+  },
+  "biryani-veg": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Biriyani_with_Cashews_and_Raisins.JPG/500px-Biriyani_with_Cashews_and_Raisins.JPG",
+    "title": "Biriyani with Cashews and Raisins",
+    "author": "Prashobpsb",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Biriyani_with_Cashews_and_Raisins.JPG"
+  },
+  "biryani-egg": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/An_Egg_Biryani.jpg/500px-An_Egg_Biryani.jpg",
+    "title": "An Egg Biryani",
+    "author": "Thamizhpparithi Maari",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:An_Egg_Biryani.jpg"
+  },
+  "thali-veg": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Vegetarian_thali-MA08.jpg/500px-Vegetarian_thali-MA08.jpg",
+    "title": "Vegetarian thali-MA08",
+    "author": "Rajeeb Dutta",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vegetarian_thali-MA08.jpg"
+  },
+  "thali-paneer": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Paneer_Curry_Rice_Raita_Thali.jpg/500px-Paneer_Curry_Rice_Raita_Thali.jpg",
+    "title": "Paneer Curry Rice Raita Thali",
+    "author": "Divya Kudua",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Paneer_Curry_Rice_Raita_Thali.jpg"
+  },
+  "roll-paneer": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Paneer_kathi_roll_homemade.jpg/500px-Paneer_kathi_roll_homemade.jpg",
+    "title": "Paneer kathi roll homemade",
+    "author": "Shafana jasmine",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Paneer_kathi_roll_homemade.jpg"
+  },
+  "roll-chicken": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Chicken-kathi-roll-recipe.jpg/500px-Chicken-kathi-roll-recipe.jpg",
+    "title": "Chicken-kathi-roll-recipe",
+    "author": "Vivekpat30",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken-kathi-roll-recipe.jpg"
+  },
+  "roll-egg": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/EGG_ROLL.JPG/500px-EGG_ROLL.JPG",
+    "title": "EGG ROLL",
+    "author": "Satadaldas1966",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:EGG_ROLL.JPG"
+  },
+  "bowl-rajma": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Rajma_Red_Kidney_Bean_dish_India.jpg/500px-Rajma_Red_Kidney_Bean_dish_India.jpg",
+    "title": "Rajma Red Kidney Bean dish India",
+    "author": "Scott Veg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rajma_Red_Kidney_Bean_dish_India.jpg"
+  },
+  "bowl-butterchicken": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Butter_chicken_%286032497682%29.jpg/500px-Butter_chicken_%286032497682%29.jpg",
+    "title": "Butter chicken (6032497682)",
+    "author": "Isabelle Hurbain-Palatin",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Butter_chicken_(6032497682).jpg"
+  },
+  "dosa-masala": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Dosa_with_Chutney_and_Sambhar.jpg/500px-Dosa_with_Chutney_and_Sambhar.jpg",
+    "title": "Dosa with Chutney and Sambhar",
+    "author": "Pravega",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Dosa_with_Chutney_and_Sambhar.jpg"
+  },
+  "idli-vada": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/South_Indian_Breakast_Idli_Vada_Sambar_Chutney.JPG/500px-South_Indian_Breakast_Idli_Vada_Sambar_Chutney.JPG",
+    "title": "South Indian Breakast Idli Vada Sambar Chutney",
+    "author": "Saind147",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:South_Indian_Breakast_Idli_Vada_Sambar_Chutney.JPG"
+  },
+  "curd-rice": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Curd_Rice.jpg/500px-Curd_Rice.jpg",
+    "title": "Curd Rice",
+    "author": "Sudharshan Shanmugasundaram",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Curd_Rice.jpg"
+  },
+  "noodles-veg": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Hakka_Noodles.JPG/500px-Hakka_Noodles.JPG",
+    "title": "Hakka Noodles",
+    "author": "Aparna Balasubramanian",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hakka_Noodles.JPG"
+  },
+  "rice-chicken": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Chicken_Fried_Rice.JPG/500px-Chicken_Fried_Rice.JPG",
+    "title": "Chicken Fried Rice",
+    "author": "Poorna Shaji",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_Fried_Rice.JPG"
+  },
+  "bowl-grill": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/2014-_Salad_Time%21.jpg/500px-2014-_Salad_Time%21.jpg",
+    "title": "2014- Salad Time!",
+    "author": "Brandon Nguyen",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2014-_Salad_Time!.jpg"
+  }
+}
